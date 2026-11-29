@@ -1608,7 +1608,8 @@
                 });
                 if (!res.ok) throw new Error('GitHub API limit');
                 const data = await res.json();
-                const filtered = data.filter(r => !r.fork && !r.archived);
+                const excludedRepos = new Set(['portfolio', 'nemesisatwork.github.io']);
+                const filtered = data.filter(r => !r.fork && !r.archived && !excludedRepos.has((r.name || '').toLowerCase()));
                 if (filtered.length) {
                     publicRepos = filtered.map(r => ({
                         id: r.name,
