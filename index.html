@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Aniket Saha — Detection Engineering &amp; Threat Hunting</title>
+    <meta name="description" content="Portfolio of Aniket Saha — Cybersecurity Analyst specializing in Detection Engineering, Multi-Engine Threat Hunting (KQL, SPL, CQL), and SOAR Automation.">
+
+    <!-- Editorial & Precision Instrument Typography: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Theme & Motion Pre-Paint Bootstrapping (Prevents Flash) -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('portfolio-theme') === 'dark') {
+                    document.documentElement.classList.add('dark');
+                }
+                if (localStorage.getItem('portfolio-motion') === 'off') {
+                    document.documentElement.classList.add('motion-off');
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F4F1EA',
+                        bone: '#FAF8F3',
+                        stoneBorder: '#DDD7CA',
+                        ink: '#151412',
+                        graphite: '#5C5850',
+                        vermilion: '#D94426',
+                        terracotta: '#B86B35',
+                        charcoal: '#121110',
+                        carbon: '#1A1816',
+                        hairlineDark: '#2C2925',
+                        boneText: '#F4F1EA',
+                        stoneMuted: '#9E988E',
+                        vermilionDark: '#F05332',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Swiss Editorial & Precision Instrument Styles -->
+    <style>
+        :root {
+            color-scheme: light;
+            --accent: #D94426;
+            --accent-soft: rgba(217, 68, 38, 0.12);
+            --grid-dot: rgba(21, 20, 18, 0.09);
+            --video-target-opacity: 0.72;
+        }
+        html.dark {
+            color-scheme: dark;
+            --accent: #F05332;
+            --accent-soft: rgba(240, 83, 50, 0.16);
+            --grid-dot: rgba(244, 241, 234, 0.08);
+            --video-target-opacity: 0.58;
+        }
+
+        /* Zero Horizontal Overflow across PC, Tablet & Mobile */
+        html, body {
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
+        /* Subtle Architectural Blueprint Dot Grid */
+        .blueprint-bg {
+            background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Full-Page Fixed Ambient Background Layer (100lvh avoids mobile URL-bar jump) */
+        #ambient-bg-container {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100lvh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            transition: opacity 0.55s ease;
+        }
+
+        #ambient-fallback-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: opacity 0.65s ease;
+        }
+
+        #ambient-fallback-canvas.is-hidden {
+            opacity: 0;
+        }
+
+        #ambient-bg-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            filter: contrast(1.15) saturate(1.2);
+            mix-blend-mode: multiply;
+            transition: opacity 0.7s ease, filter 0.35s ease;
+            will-change: opacity;
+        }
+
+        html.dark #ambient-bg-video {
+            filter: invert(0.92) hue-rotate(180deg) contrast(1.22) saturate(1.3);
+            mix-blend-mode: screen;
+        }
+
+        #ambient-bg-video.is-ready {
+            opacity: var(--video-target-opacity);
+        }
+
+        #ambient-bg-video.is-fading {
+            opacity: 0 !important;
+        }
+
+        html.motion-off #ambient-bg-container {
+            opacity: 0 !important;
+        }
+
+        /* Translucent Frosted Glass Navbar */
+        .glass-nav {
+            background: rgba(250, 248, 243, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #DDD7CA;
+        }
+        html.dark .glass-nav {
+            background: rgba(26, 24, 22, 0.84);
+            border: 1px solid #2C2925;
+        }
+
+        /* Tactile Braun / Swiss Instrument Card (Frosted Ivory / Carbon) */
+        .instrument-card {
+            position: relative;
+            background: rgba(250, 248, 243, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid #DDD7CA;
+            box-shadow:
+                0 1px 0 0 rgba(255, 255, 255, 0.85) inset,
+                0 14px 34px -18px rgba(21, 20, 18, 0.14),
+                0 2px 6px -2px rgba(21, 20, 18, 0.06);
+            transform-style: preserve-3d;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease,
+                        background-color 0.25s ease;
+            overflow: hidden;
+        }
+        html.dark .instrument-card {
+            background: rgba(26, 24, 22, 0.82);
+            border: 1px solid #2C2925;
+            box-shadow:
+                0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+                0 20px 44px -20px rgba(0, 0, 0, 0.78),
+                0 2px 8px -2px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Desktop-Only Hover & 3D Pointer Sheen */
+        @media (hover: hover) and (pointer: fine) {
+            .instrument-card:hover {
+                border-color: rgba(217, 68, 38, 0.48);
+            }
+            html.dark .instrument-card:hover {
+                border-color: rgba(240, 83, 50, 0.50);
+            }
+            .instrument-card.is-tilting::before {
+                opacity: 1;
+            }
+        }
+
+        .instrument-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(
+                380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                var(--accent-soft),
+                transparent 62%
+            );
+            transition: opacity 0.28s ease;
+            z-index: 0;
+        }
+        .instrument-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Spring-Animated Sliding Pill Tabs */
+        .tab-track {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            padding: 4px;
+            border-radius: 9999px;
+            background: rgba(234, 229, 218, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid #DDD7CA;
+            max-width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tab-track::-webkit-scrollbar { display: none; }
+        html.dark .tab-track {
+            background: rgba(18, 17, 16, 0.82);
+            border: 1px solid #2C2925;
+        }
+
+        .tab-pill {
+            position: absolute;
+            top: 4px;
+            left: 0;
+            height: calc(100% - 8px);
+            border-radius: 9999px;
+            background: #151412;
+            box-shadow: 0 4px 12px -2px rgba(21, 20, 18, 0.28);
+            transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        width 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
+        html.dark .tab-pill {
+            background: #F05332;
+            box-shadow: 0 4px 14px -2px rgba(240, 83, 50, 0.38);
+        }
+
+        .tab-btn {
+            position: relative;
+            z-index: 1;
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        /* Vertical Arsenal Domain Rail + Spring Indicator */
+        .rail-indicator {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 3px;
+            border-radius: 9999px;
+            background: #D94426;
+            transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        height 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+        }
+        html.dark .rail-indicator {
+            background: #F05332;
+        }
+
+        /* Open Architectural Hairline Spec Module */
+        .spec-module {
+            position: relative;
+            background: rgba(250, 248, 243, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.22s ease,
+                        box-shadow 0.22s ease;
+        }
+        html.dark .spec-module {
+            background: rgba(26, 24, 22, 0.82);
+        }
+        .spec-module::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #D94426;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        html.dark .spec-module::after {
+            background: #F05332;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .spec-module:hover {
+                transform: translateY(-2px);
+                z-index: 2;
+                background: rgba(250, 248, 243, 0.95);
+                box-shadow: 0 12px 26px -18px rgba(21, 20, 18, 0.22);
+            }
+            html.dark .spec-module:hover {
+                background: rgba(34, 31, 28, 0.92);
+                box-shadow: 0 16px 32px -18px rgba(0, 0, 0, 0.85);
+            }
+            .spec-module:hover::after {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Smooth Touch Scrolling for Code Blocks */
+        .code-scroll {
+            -webkit-overflow-scrolling: touch;
+            max-width: 100%;
+        }
+        .code-scroll::-webkit-scrollbar { height: 5px; width: 5px; }
+        .code-scroll::-webkit-scrollbar-track { background: transparent; }
+        .code-scroll::-webkit-scrollbar-thumb { background: rgba(92, 88, 80, 0.35); border-radius: 9999px; }
+
+        /* iOS Safe-Area Insets */
+        .safe-header { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+        .safe-drawer {
+            padding-top: max(1.25rem, env(safe-area-inset-top));
+            padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink dark:bg-charcoal dark:text-boneText font-sans antialiased selection:bg-vermilion/20 selection:text-vermilion dark:selection:bg-vermilionDark/30 dark:selection:text-vermilionDark transition-colors duration-300 blueprint-bg">
+
+    <!-- ==================== FULL-PAGE FIXED AMBIENT BACKGROUND LAYER ==================== -->
+    <div id="ambient-bg-container" aria-hidden="true">
+        <!-- Live Procedural Swiss Topographic & Vermilion Pulse Canvas (Always visible immediately) -->
+        <canvas id="ambient-fallback-canvas"></canvas>
+        <!-- Optional Local/Hosted Background Video (Automatically takes over if assets/hero-bg.mp4 loads) -->
+        <video
+            id="ambient-bg-video"
+            src="assets/hero-bg.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            webkit-playsinline
+            preload="metadata"
+        ></video>
+    </div>
+
+    <!-- ==================== STICKY FROSTED GLASS NAVBAR ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-4 safe-header pointer-events-none">
+        <div class="max-w-6xl mx-auto pointer-events-auto">
+            <div class="glass-nav flex items-center justify-between min-h-[56px] px-3 sm:px-5 rounded-full shadow-sm">
+                <!-- Wordmark -->
+                <a href="#signal" class="flex items-center gap-2 sm:gap-2.5 min-h-[44px] pr-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-vermilion dark:bg-vermilionDark shrink-0"></span>
+                    <span class="font-bold text-sm tracking-tight text-ink dark:text-boneText whitespace-nowrap">Aniket Saha</span>
+                    <span class="hidden lg:inline-block font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted pl-2 border-l border-stoneBorder dark:border-hairlineDark">DETECTION &amp; HUNTING</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-xs font-medium text-graphite dark:text-stoneMuted" aria-label="Primary Navigation">
+                    <a href="#signal" class="hover:text-ink dark:hover:text-boneText transition-colors">Signal</a>
+                    <a href="#workbench" class="hover:text-ink dark:hover:text-boneText transition-colors">Workbench</a>
+                    <a href="#experience" class="hover:text-ink dark:hover:text-boneText transition-colors">Experience</a>
+                    <a href="#arsenal" class="hover:text-ink dark:hover:text-boneText transition-colors">Arsenal</a>
+                    <a href="#projects" class="hover:text-ink dark:hover:text-boneText transition-colors">Open Source</a>
+                    <a href="#contact" class="hover:text-ink dark:hover:text-boneText transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Controls (44x44px Mobile Touch Targets) -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Motion / Static Toggle -->
+                    <button id="motion-toggle" type="button" aria-label="Toggle background motion" title="Toggle Motion / Static" class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[36px] sm:px-3 rounded-full bg-paper/80 hover:bg-stoneBorder/60 dark:bg-charcoal/80 dark:hover:bg-hairlineDark text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark transition-colors text-[10px] font-mono font-semibold active:scale-95">
+                        <span id="motion-dot" class="w-2 h-2 sm:w-1.5 sm:h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
+                        <span id="motion-label" class="hidden sm:inline">Motion</span>
+                    </button>
+
+                    <!-- Light / Dark Theme Toggle -->
+                    <button id="theme-toggle" type="button" aria-label="Toggle theme" title="Switch Paper / Obsidian theme" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-full bg-paper/80 hover:bg-stoneBorder/60 dark:bg-charcoal/80 dark:hover:bg-hairlineDark text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark transition-colors active:scale-95">
+                        <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+
+                    <!-- Mobile Hamburger Button (44x44px) -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper/80 dark:bg-charcoal/80 text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== FULL-SCREEN FROSTED MOBILE DRAWER ==================== -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] hidden md:hidden bg-paper/95 dark:bg-charcoal/95 backdrop-blur-xl flex-col justify-between px-5 safe-drawer overflow-y-auto" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+        <div>
+            <div class="flex items-center justify-between pb-4 border-b border-stoneBorder dark:border-hairlineDark">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
+                    <span class="font-bold text-base tracking-tight text-ink dark:text-boneText">Aniket Saha</span>
+                </div>
+                <button id="mobile-menu-close" type="button" aria-label="Close menu" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-bone/85 dark:bg-carbon/85 text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark active:scale-95">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <nav class="mt-6 flex flex-col gap-2" aria-label="Mobile Primary Navigation">
+                <a href="#signal" class="mobile-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-semibold text-ink dark:text-boneText bg-bone/80 dark:bg-carbon/80 border border-stoneBorder/70 dark:border-hairlineDark/70">
+                    <span>Signal Isolator</span>
+                    <span class="font-mono text-xs text-vermilion dark:text-vermilionDark">01</span>
+                </a>
+                <a href="#workbench" class="mobile-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-semibold text-ink dark:text-boneText bg-bone/80 dark:bg-carbon/80 border border-stoneBorder/70 dark:border-hairlineDark/70">
+                    <span>Hunt Workbench</span>
+                    <span class="font-mono text-xs text-vermilion dark:text-vermilionDark">02</span>
+                </a>
+                <a href="#experience" class="mobile-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-semibold text-ink dark:text-boneText bg-bone/80 dark:bg-carbon/80 border border-stoneBorder/70 dark:border-hairlineDark/70">
+                    <span>Experience (NRI FT)</span>
+                    <span class="font-mono text-xs text-vermilion dark:text-vermilionDark">03</span>
+                </a>
+                <a href="#arsenal" class="mobile-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-semibold text-ink dark:text-boneText bg-bone/80 dark:bg-carbon/80 border border-stoneBorder/70 dark:border-hairlineDark/70">
+                    <span>Operational Arsenal</span>
+                    <span class="font-mono text-xs text-vermilion dark:text-vermilionDark">04</span>
+                </a>
+                <a href="#projects" class="mobile-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-semibold text-ink dark:text-boneText bg-bone/80 dark:bg-carbon/80 border border-stoneBorder/70 dark:border-hairlineDark/70">
+                    <span>Open Source</span>
+                    <span class="font-mono text-xs text-vermilion dark:text-vermilionDark">05</span>
+                </a>
+                <a href="#contact" class="mobile-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-semibold text-ink dark:text-boneText bg-bone/80 dark:bg-carbon/80 border border-stoneBorder/70 dark:border-hairlineDark/70">
+                    <span>Credentials &amp; Contact</span>
+                    <span class="font-mono text-xs text-vermilion dark:text-vermilionDark">06</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-stoneBorder dark:border-hairlineDark space-y-3">
+            <button type="button" onclick="copyEmail()" class="w-full min-h-[52px] px-4 rounded-2xl text-xs font-mono font-semibold bg-ink text-bone dark:bg-vermilionDark dark:text-white active:scale-[0.99] transition-transform">
+                Copy aniketsaha81@gmail.com
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+                <a href="https://github.com/Nemesisatwork" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-h-[52px] px-4 rounded-2xl text-xs font-mono font-semibold bg-bone/85 dark:bg-carbon/85 text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark">
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/aniketsaha07/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center min-h-[52px] px-4 rounded-2xl text-xs font-mono font-semibold bg-bone/85 dark:bg-carbon/85 text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark">
+                    LinkedIn
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT (100% VISIBLE ON INITIAL LOAD) ==================== -->
+    <main class="relative z-10">
+
+        <!-- ==================== 01 / HERO: EDITORIAL + LIVE SIGNAL ISOLATOR ==================== -->
+        <section id="signal" class="relative min-h-[100svh] flex items-center pt-24 pb-14 sm:pt-32 sm:pb-20 border-b border-stoneBorder/70 dark:border-hairlineDark/80">
+            <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+                    <!-- Left Column: Editorial Intro -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-bone/85 dark:bg-carbon/85 backdrop-blur-md border border-stoneBorder dark:border-hairlineDark text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-graphite dark:text-stoneMuted">
+                            <span class="w-2 h-2 rounded-full bg-vermilion dark:bg-vermilionDark animate-pulse shrink-0"></span>
+                            <span>Detection Engineering &bull; Threat Hunting &bull; SOAR</span>
+                        </div>
+
+                        <h1 class="text-[clamp(2rem,7.5vw,3.75rem)] font-bold tracking-[-0.035em] leading-[1.06] text-ink dark:text-boneText">
+                            Turning noisy telemetry into
+                            <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark pr-1">high-fidelity</span>
+                            detections.
+                        </h1>
+
+                        <p class="text-[15px] sm:text-lg text-graphite dark:text-stoneMuted max-w-xl leading-relaxed">
+                            I'm <strong class="font-semibold text-ink dark:text-boneText">Aniket Saha</strong> — a Cybersecurity Analyst focused on multi-engine threat hunting across <span class="font-mono text-sm text-ink dark:text-boneText">KQL</span>, <span class="font-mono text-sm text-ink dark:text-boneText">SPL</span>, and <span class="font-mono text-sm text-ink dark:text-boneText">CQL</span>, behavioral detection engineering, and resilient SOAR automation.
+                        </p>
+
+                        <!-- Primary CTAs -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#workbench" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-3 rounded-full bg-ink hover:bg-vermilion dark:bg-boneText dark:hover:bg-vermilionDark text-bone dark:text-charcoal dark:hover:text-white font-semibold text-sm transition-colors active:scale-95">
+                                <span>Explore Hunt Workbench</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                            <button type="button" onclick="copyEmail()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full bg-bone/85 hover:bg-bone dark:bg-carbon/85 dark:hover:bg-carbon backdrop-blur-md text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark font-mono text-xs font-semibold transition-colors active:scale-95">
+                                <svg class="w-3.5 h-3.5 text-vermilion dark:text-vermilionDark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span>Copy Email</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: MULTI-ENGINE SIGNAL ISOLATOR (Live Canvas) -->
+                    <div class="lg:col-span-6">
+                        <div class="instrument-card tilt-card rounded-[24px] sm:rounded-[28px] p-4 sm:p-5">
+                            <!-- Instrument Header -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-stoneBorder dark:border-hairlineDark">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
+                                    <span class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-ink dark:text-boneText">Multi-Engine Signal Isolator</span>
+                                </div>
+                                <div class="inline-flex items-center gap-1 p-1 rounded-full bg-paper/80 dark:bg-charcoal/80 border border-stoneBorder dark:border-hairlineDark" role="group" aria-label="Select Detection Engine">
+                                    <button type="button" data-engine="kql" class="engine-pill min-h-[36px] sm:min-h-[30px] min-w-[44px] px-3 py-1 rounded-full font-mono text-[11px] font-semibold bg-ink text-bone dark:bg-vermilionDark dark:text-white transition-all">KQL</button>
+                                    <button type="button" data-engine="spl" class="engine-pill min-h-[36px] sm:min-h-[30px] min-w-[44px] px-3 py-1 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText transition-all">SPL</button>
+                                    <button type="button" data-engine="cql" class="engine-pill min-h-[36px] sm:min-h-[30px] min-w-[44px] px-3 py-1 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText transition-all">CQL</button>
+                                </div>
+                            </div>
+
+                            <!-- Live Telemetry Readout -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 text-[10px] sm:text-[11px] font-mono">
+                                <div class="text-graphite dark:text-stoneMuted">
+                                    ENGINE: <span id="isolator-engine-label" class="text-ink dark:text-boneText font-semibold">Microsoft Sentinel / XDR</span>
+                                </div>
+                                <div class="flex items-center gap-2.5 sm:gap-3">
+                                    <span class="text-terracotta font-medium">SUPPRESSION: <strong class="text-vermilion dark:text-vermilionDark">-35% FP</strong></span>
+                                    <span id="isolator-technique" class="px-2 py-0.5 rounded bg-vermilion/10 text-vermilion dark:bg-vermilionDark/15 dark:text-vermilionDark font-semibold">T1059.001</span>
+                                </div>
+                            </div>
+
+                            <!-- Live HTML5 Canvas Viewport -->
+                            <div class="relative rounded-2xl overflow-hidden bg-paper/75 dark:bg-charcoal/80 border border-stoneBorder dark:border-hairlineDark h-[220px] sm:h-[250px]">
+                                <canvas id="signal-isolator-canvas" class="w-full h-full block"></canvas>
+                                <div class="pointer-events-none absolute top-2.5 left-2.5 sm:left-3 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-graphite/85 dark:text-stoneMuted/85">Raw Telemetry</div>
+                                <div class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-bone/90 dark:bg-carbon/90 border border-stoneBorder dark:border-hairlineDark text-ink dark:text-boneText whitespace-nowrap">Detection Gate</div>
+                                <div class="pointer-events-none absolute top-2.5 right-2.5 sm:right-3 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-vermilion dark:text-vermilionDark font-semibold">Isolated Signal</div>
+                            </div>
+
+                            <!-- Instrument Caption -->
+                            <div class="mt-4 pt-3.5 border-t border-stoneBorder dark:border-hairlineDark">
+                                <p class="text-xs sm:text-[13px] text-graphite dark:text-stoneMuted leading-relaxed">
+                                    <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-vermilion dark:text-vermilionDark mr-1.5">CORE FOCUS &mdash;</span>
+                                    Behavioral hunting across KQL, SPL &amp; CQL, false-positive suppression, and automated SOAR containment.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Impact Strip: 5 Concise Metric Tiles -->
+                <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mt-10 sm:mt-14">
+                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">01 / Volume</span>
+                        <div class="mt-2.5 sm:mt-3">
+                            <div class="font-mono text-[clamp(1.35rem,4.5vw,1.875rem)] font-bold text-ink dark:text-boneText">1,000+</div>
+                            <p class="text-xs text-graphite dark:text-stoneMuted mt-1">Incidents Remediated</p>
+                        </div>
+                    </div>
+
+                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">02 / Tuning</span>
+                        <div class="mt-2.5 sm:mt-3">
+                            <div class="font-mono text-[clamp(1.35rem,4.5vw,1.875rem)] font-bold text-vermilion dark:text-vermilionDark">35%</div>
+                            <p class="text-xs text-graphite dark:text-stoneMuted mt-1">False-Positive Reduction</p>
+                        </div>
+                    </div>
+
+                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">03 / Precision</span>
+                        <div class="mt-2.5 sm:mt-3">
+                            <div class="font-mono text-[clamp(1.35rem,4.5vw,1.875rem)] font-bold text-ink dark:text-boneText">80%</div>
+                            <p class="text-xs text-graphite dark:text-stoneMuted mt-1">Fewer Report Errors</p>
+                        </div>
+                    </div>
+
+                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between col-span-2 sm:col-span-1">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">04 / Automation</span>
+                        <div class="mt-2.5 sm:mt-3">
+                            <div class="font-mono text-base sm:text-lg font-bold text-terracotta leading-tight">~20 hrs/qtr &amp; ~4 hrs/mo</div>
+                            <p class="text-xs text-graphite dark:text-stoneMuted mt-1">Reporting Saved</p>
+                        </div>
+                    </div>
+
+                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between col-span-2 lg:col-span-1">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">05 / Leadership</span>
+                        <div class="mt-2.5 sm:mt-3">
+                            <div class="font-mono text-[clamp(1.35rem,4.5vw,1.875rem)] font-bold text-ink dark:text-boneText">7</div>
+                            <p class="text-xs text-graphite dark:text-stoneMuted mt-1">Tier 1 Analysts Mentored</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 02 / HUNT WORKBENCH ==================== -->
+        <section id="workbench" class="border-b border-stoneBorder/70 dark:border-hairlineDark/80 py-14 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">02 / Hunt Workbench</span>
+                        <h2 class="text-[clamp(1.75rem,5.5vw,2.25rem)] font-bold tracking-tight text-ink dark:text-boneText mt-2">
+                            Multi-engine <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">behavioral</span> hunting.
+                        </h2>
+                    </div>
+
+                    <!-- Spring-Animated Sliding Tabs -->
+                    <div class="tab-track self-start md:self-auto" data-tab-group="workbench-tabs" role="tablist" aria-label="Query Language Workbench">
+                        <div class="tab-pill"></div>
+                        <button type="button" role="tab" aria-selected="true" data-tab-target="kql" class="tab-btn min-h-[38px] px-3.5 sm:px-4 py-2 text-xs font-mono font-semibold text-bone dark:text-white">KQL (Defender / Sentinel)</button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="spl" class="tab-btn min-h-[38px] px-3.5 sm:px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">SPL (Splunk)</button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="cql" class="tab-btn min-h-[38px] px-3.5 sm:px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">CQL (CrowdStrike)</button>
+                    </div>
+                </div>
+
+                <!-- Workbench Panel -->
+                <div class="instrument-card rounded-[24px] sm:rounded-[28px] overflow-hidden max-w-full">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 px-4 sm:px-7 py-4 border-b border-stoneBorder dark:border-hairlineDark bg-paper/65 dark:bg-charcoal/65">
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                            <span class="font-mono text-[11px] uppercase tracking-wider px-2.5 py-1 rounded bg-vermilion/10 text-vermilion dark:bg-vermilionDark/15 dark:text-vermilionDark font-semibold" id="wb-mitre-badge">T1204.002 &bull; T1059.001</span>
+                            <span class="font-mono text-xs text-graphite dark:text-stoneMuted" id="wb-query-title">ClickFix / LOLBin Execution with Public Egress</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button type="button" onclick="copyActiveQuery()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-full bg-bone/85 hover:bg-bone dark:bg-carbon/85 dark:hover:bg-carbon text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark font-mono text-xs font-semibold transition-colors active:scale-95">
+                                <span>Copy Query</span>
+                            </button>
+                            <button id="simulate-hunt-btn" type="button" onclick="simulateHunt()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-vermilion hover:bg-ink dark:bg-vermilionDark dark:hover:bg-boneText text-white dark:hover:text-charcoal font-mono text-xs font-semibold transition-colors active:scale-95 shrink-0">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                                <span>Simulate Hunt</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Code Display Area -->
+                    <div class="p-4 sm:p-7 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto code-scroll bg-bone/75 dark:bg-[#151412]/80 max-w-full">
+                        <pre data-panel-group="workbench-tabs" data-panel="kql" class="text-ink dark:text-boneText"><code><span class="text-graphite dark:text-stoneMuted">// KQL — ClickFix &amp; LOLBin Execution Correlated with Public Network Egress</span>
+<span class="text-vermilion dark:text-vermilionDark font-semibold">DeviceProcessEvents</span>
+| <span class="text-terracotta font-semibold">where</span> Timestamp &gt; ago(24h)
+| <span class="text-terracotta font-semibold">where</span> InitiatingProcessFileName <span class="text-terracotta">in~</span> ("explorer.exe", "msedge.exe", "chrome.exe")
+| <span class="text-terracotta font-semibold">where</span> FileName <span class="text-terracotta">in~</span> ("mshta.exe", "powershell.exe", "rundll32.exe")
+| <span class="text-terracotta font-semibold">where</span> ProcessCommandLine <span class="text-terracotta">has_any</span> ("http", "-enc", "iex", "FromBase64String")
+| <span class="text-terracotta font-semibold">join kind=inner</span> (
+    <span class="text-vermilion dark:text-vermilionDark font-semibold">DeviceNetworkEvents</span> | <span class="text-terracotta font-semibold">where</span> RemoteIPType == "Public"
+) <span class="text-terracotta">on</span> DeviceId, InitiatingProcessId
+| <span class="text-terracotta font-semibold">project</span> Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, RemoteUrl</code></pre>
+
+                        <pre data-panel-group="workbench-tabs" data-panel="spl" class="hidden text-ink dark:text-boneText"><code><span class="text-graphite dark:text-stoneMuted">`comment("SPL — Kerberoasting (RC4 Ticket Request Spike) &amp; Anomalous Host Correlation")`</span>
+<span class="text-vermilion dark:text-vermilionDark font-semibold">index=wineventlog</span> EventCode=4769 Ticket_Encryption_Type=0x17
+  Service_Name!="*$" Account_Name!="*$"
+| <span class="text-terracotta font-semibold">stats</span> dc(Service_Name) <span class="text-terracotta">as</span> unique_spns values(Service_Name) <span class="text-terracotta">as</span> targets
+  earliest(_time) <span class="text-terracotta">as</span> first_seen latest(_time) <span class="text-terracotta">as</span> last_seen <span class="text-terracotta">by</span> Account_Name, Client_Address
+| <span class="text-terracotta font-semibold">where</span> unique_spns &gt;= 5
+| <span class="text-terracotta font-semibold">eval</span> severity=<span class="text-vermilion dark:text-vermilionDark">if(unique_spns &gt;= 15, "HIGH", "MEDIUM")</span>
+| <span class="text-terracotta font-semibold">table</span> first_seen, Account_Name, Client_Address, unique_spns, severity, targets</code></pre>
+
+                        <pre data-panel-group="workbench-tabs" data-panel="cql" class="hidden text-ink dark:text-boneText"><code><span class="text-graphite dark:text-stoneMuted">// CQL (CrowdStrike Falcon) — Credential Access &amp; Suspicious Parent-Child Lineage</span>
+<span class="text-vermilion dark:text-vermilionDark font-semibold">#event_simpleName=ProcessRollup2</span>
+| ParentBaseFileName=/^(wmiprvse|services|winword|excel)\.exe$/i
+| ImageFileName=/\\(cmd|powershell|procdump64|rundll32)\.exe$/i
+| CommandLine=/(lsass|sekurlsa|comsvcs\.dll|MiniDump|-enc)/i
+| <span class="text-terracotta font-semibold">groupBy</span>([ComputerName, UserName, ParentBaseFileName, ImageFileName],
+    function=([count(as=hits), collect([CommandLine])]))
+| <span class="text-terracotta font-semibold">sort</span>(hits, order=desc)</code></pre>
+                    </div>
+
+                    <!-- Live Hunt Simulation Drawer -->
+                    <div id="simulation-output" class="hidden border-t border-stoneBorder dark:border-hairlineDark bg-paper/75 dark:bg-charcoal/85 p-5 sm:p-7 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                            <div class="flex items-center gap-2">
+                                <span id="sim-dot" class="w-2 h-2 rounded-full bg-vermilion dark:bg-vermilionDark animate-pulse"></span>
+                                <span id="sim-status-text" class="text-ink dark:text-boneText font-semibold">Scanning telemetry stream...</span>
+                            </div>
+                            <div class="text-graphite dark:text-stoneMuted">
+                                EVENTS SCANNED: <span id="sim-event-counter" class="text-ink dark:text-boneText font-bold">0</span>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-1.5 rounded-full bg-stoneBorder dark:bg-hairlineDark overflow-hidden">
+                            <div id="sim-progress-bar" class="h-full w-0 bg-vermilion dark:bg-vermilionDark transition-all duration-100"></div>
+                        </div>
+
+                        <div id="sim-results" class="hidden grid grid-cols-1 md:grid-cols-12 gap-4 pt-2">
+                            <div class="md:col-span-4 p-4 rounded-2xl bg-bone/85 dark:bg-carbon/85 border border-stoneBorder dark:border-hairlineDark font-mono text-xs space-y-2">
+                                <div class="text-[10px] uppercase tracking-wider text-graphite dark:text-stoneMuted">Triage Summary</div>
+                                <div class="flex justify-between">
+                                    <span class="text-graphite dark:text-stoneMuted">Suppressed Noise:</span>
+                                    <span id="sim-suppressed" class="text-ink dark:text-boneText font-semibold">14,818</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-graphite dark:text-stoneMuted">High-Fidelity Hits:</span>
+                                    <span id="sim-hits" class="text-vermilion dark:text-vermilionDark font-bold">2</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-graphite dark:text-stoneMuted">Signal Precision:</span>
+                                    <span class="text-terracotta font-semibold">99.98%</span>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-8 p-4 rounded-2xl bg-bone/85 dark:bg-carbon/85 border border-vermilion/35 dark:border-vermilionDark/40 font-mono text-xs space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] uppercase tracking-wider text-vermilion dark:text-vermilionDark font-semibold">Isolated Detection Output</span>
+                                    <span class="px-2 py-0.5 rounded bg-vermilion/10 text-vermilion dark:bg-vermilionDark/15 dark:text-vermilionDark text-[10px]">ACTIONABLE</span>
+                                </div>
+                                <div id="sim-result-body" class="text-ink dark:text-boneText leading-relaxed"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 03 / EXPERIENCE (NRI FT ONLY) ==================== -->
+        <section id="experience" class="border-b border-stoneBorder/70 dark:border-hairlineDark/80 py-14 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">03 / Experience</span>
+                        <h2 class="text-[clamp(1.75rem,5.5vw,2.25rem)] font-bold tracking-tight text-ink dark:text-boneText mt-2">
+                            Nomura Research Institute <span class="font-serif italic font-normal text-graphite dark:text-stoneMuted">Financial Technologies</span>
+                        </h2>
+                    </div>
+                    <span class="font-mono text-xs text-graphite dark:text-stoneMuted">Aug 2023 &mdash; Present</span>
+                </div>
+
+                <div class="instrument-card rounded-[24px] sm:rounded-[28px] p-5 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+                        <!-- Progression Narrative -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div>
+                                <div class="inline-flex items-center gap-2 font-mono text-xs text-vermilion dark:text-vermilionDark mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
+                                    <span>SOC Tier 1 &rarr; Tier 2 Progression</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-ink dark:text-boneText">
+                                    Threat Detection &amp; Response Analyst
+                                </h3>
+                                <p class="text-sm text-graphite dark:text-stoneMuted mt-3 leading-relaxed">
+                                    Started on the frontline of a 24x7 SOC triaging live endpoint, identity, and email telemetry. Promoted to Tier 2 within seven months to lead high-severity escalations, hunt across KQL, SPL, and CQL logs, tune SIEM/XDR detections, and engineer reporting automations that elevate operational precision.
+                                </p>
+                            </div>
+
+                            <div class="space-y-3 pt-4 border-t border-stoneBorder dark:border-hairlineDark text-xs">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-semibold text-ink dark:text-boneText">Associate Security Analyst (Tier 2)</span>
+                                    <span class="font-mono text-vermilion dark:text-vermilionDark shrink-0">Mar 2024 – Present</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-medium text-graphite dark:text-stoneMuted">Associate Security Analyst (Tier 1)</span>
+                                    <span class="font-mono text-graphite dark:text-stoneMuted shrink-0">Aug 2023 – Mar 2024</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Editorial Pillars -->
+                        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-2xl bg-paper/75 dark:bg-charcoal/75 border border-stoneBorder dark:border-hairlineDark">
+                                <div class="font-mono text-[11px] font-semibold text-vermilion dark:text-vermilionDark mb-2">01 // MULTI-ENGINE HUNTING</div>
+                                <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">
+                                    Led end-to-end investigation and containment across <strong class="text-ink dark:text-boneText">1,000+ incidents</strong> spanning Splunk (SPL), Microsoft Sentinel / Defender XDR (KQL), and CrowdStrike Falcon (CQL).
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-paper/75 dark:bg-charcoal/75 border border-stoneBorder dark:border-hairlineDark">
+                                <div class="font-mono text-[11px] font-semibold text-vermilion dark:text-vermilionDark mb-2">02 // SIGNAL TUNING</div>
+                                <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">
+                                    Refined correlation logic and threat-intelligence enrichment to cut false-positive alert fatigue by <strong class="text-ink dark:text-boneText">35%</strong> while sharpening true-positive visibility.
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-paper/75 dark:bg-charcoal/75 border border-stoneBorder dark:border-hairlineDark">
+                                <div class="font-mono text-[11px] font-semibold text-terracotta mb-2">03 // AUTOMATED REPORTING</div>
+                                <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">
+                                    Built Splunk dashboards, Power BI pipelines, and VBA automation macros that cut reporting errors by <strong class="text-ink dark:text-boneText">80%</strong> and reclaimed <strong class="text-ink dark:text-boneText">~20 hrs/qtr &amp; ~4 hrs/mo</strong>.
+                                </p>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-paper/75 dark:bg-charcoal/75 border border-stoneBorder dark:border-hairlineDark">
+                                <div class="font-mono text-[11px] font-semibold text-terracotta mb-2">04 // MENTORSHIP &amp; PLAYBOOKS</div>
+                                <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">
+                                    Authored operational SOPs and mentored <strong class="text-ink dark:text-boneText">7 Tier 1 analysts</strong> on triage discipline, pivot methodology, and calm escalation handling.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 04 / ARSENAL (TECHNICAL SPECIFICATION MATRIX) ==================== -->
+        <section id="arsenal" class="border-b border-stoneBorder/70 dark:border-hairlineDark/80 py-14 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 sm:pb-8 border-b border-stoneBorder dark:border-hairlineDark">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">04 / Arsenal</span>
+                        <h2 class="text-[clamp(1.75rem,5.5vw,2.25rem)] font-bold tracking-tight text-ink dark:text-boneText mt-2">
+                            Operational <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">capabilities</span>.
+                        </h2>
+                    </div>
+
+                    <!-- Focused / Show All Toggle -->
+                    <div class="inline-flex items-center p-1 rounded-full bg-bone/85 dark:bg-carbon/85 backdrop-blur-md border border-stoneBorder dark:border-hairlineDark self-start sm:self-auto" role="group" aria-label="Arsenal View Mode">
+                        <button type="button" id="arsenal-mode-focused" class="min-h-[38px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-bone dark:bg-vermilionDark dark:text-white transition-all">Focused</button>
+                        <button type="button" id="arsenal-mode-all" class="min-h-[38px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText transition-all">Show All (5)</button>
+                    </div>
+                </div>
+
+                <!-- Focused Mode: 2-Column Matrix -->
+                <div id="arsenal-focused-view" class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 pt-6 sm:pt-8">
+                    <!-- Left Domain Rail (Wrapping 2-Col Grid on Mobile, Vertical Rail on Desktop) -->
+                    <div class="lg:col-span-4">
+                        <div class="font-mono text-[10px] uppercase tracking-[0.18em] text-graphite dark:text-stoneMuted mb-3">Select Domain</div>
+                        <div id="arsenal-rail" class="relative grid grid-cols-2 lg:grid-cols-1 gap-2 lg:gap-0 lg:border-l lg:border-stoneBorder lg:dark:border-hairlineDark" role="tablist" aria-label="Operational Capability Domains">
+                            <div id="arsenal-rail-indicator" class="rail-indicator hidden lg:block"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Stage: Open Architectural 1px Hairline Grid -->
+                    <div class="lg:col-span-8">
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-4 mb-5 border-b border-stoneBorder dark:border-hairlineDark">
+                            <div>
+                                <div class="flex items-center gap-2.5">
+                                    <span id="arsenal-stage-index" class="font-mono text-xs font-semibold text-vermilion dark:text-vermilionDark">01</span>
+                                    <h3 id="arsenal-stage-title" class="text-xl sm:text-2xl font-bold tracking-tight text-ink dark:text-boneText">SIEM &amp; Analytics</h3>
+                                </div>
+                                <p id="arsenal-stage-summary" class="text-xs sm:text-sm text-graphite dark:text-stoneMuted mt-1"></p>
+                            </div>
+                            <span id="arsenal-stage-count" class="font-mono text-[11px] uppercase tracking-wider text-graphite dark:text-stoneMuted">5 Modules</span>
+                        </div>
+
+                        <div id="arsenal-spec-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-stoneBorder dark:bg-hairlineDark border border-stoneBorder dark:border-hairlineDark"></div>
+                    </div>
+                </div>
+
+                <!-- Show All Mode -->
+                <div id="arsenal-all-view" class="hidden pt-8 space-y-10"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 05 / OPEN SOURCE (LIVE GITHUB SYNC) ==================== -->
+        <section id="projects" class="border-b border-stoneBorder/70 dark:border-hairlineDark/80 py-14 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">05 / Open Source</span>
+                        <h2 class="text-[clamp(1.75rem,5.5vw,2.25rem)] font-bold tracking-tight text-ink dark:text-boneText mt-2">
+                            Public <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">repositories</span> &amp; tooling.
+                        </h2>
+                    </div>
+
+                    <!-- Spring-Animated Filter Tabs -->
+                    <div class="tab-track self-start md:self-auto" data-tab-group="project-filters" role="tablist" aria-label="Filter Open Source Repositories">
+                        <div class="tab-pill"></div>
+                        <button type="button" role="tab" aria-selected="true" data-tab-target="all" class="tab-btn min-h-[38px] px-3.5 sm:px-4 py-2 text-xs font-mono font-semibold text-bone dark:text-white">All Repos</button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="detection" class="tab-btn min-h-[38px] px-3.5 sm:px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">Detection &amp; Hunting</button>
+                        <button type="button" role="tab" aria-selected="false" data-tab-target="automation" class="tab-btn min-h-[38px] px-3.5 sm:px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">SOAR &amp; Tooling</button>
+                    </div>
+                </div>
+
+                <!-- Live Sync Status Pill -->
+                <div id="github-sync-status" class="mb-8 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bone/85 dark:bg-carbon/85 backdrop-blur-md border border-stoneBorder dark:border-hairlineDark text-[11px] font-mono text-graphite dark:text-stoneMuted">
+                    <span class="w-1.5 h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark animate-pulse"></span>
+                    <span>Syncing public repositories from github.com/Nemesisatwork...</span>
+                </div>
+
+                <!-- Dynamic Repository Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 06 / CREDENTIALS & CONTACT ==================== -->
+        <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 space-y-12 sm:space-y-16">
+            <!-- Verified Credentials Strip -->
+            <div>
+                <div class="mb-6">
+                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">06 / Credentials &amp; Contact</span>
+                    <h2 class="text-[clamp(1.75rem,5.5vw,2.25rem)] font-bold tracking-tight text-ink dark:text-boneText mt-2">
+                        Verified <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">certifications</span>.
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="https://learn.microsoft.com/api/credentials/share/en-gb/AniketSaha-0746/C333CC3ED46167D0?sharingId=8501204ADE43B5AE" target="_blank" rel="noopener noreferrer" class="instrument-card tilt-card rounded-2xl p-5 flex items-center justify-between gap-3 group">
+                        <div>
+                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-vermilion dark:text-vermilionDark">Microsoft</div>
+                            <div class="text-sm font-bold text-ink dark:text-boneText mt-1 group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-colors">SC-200 Security Operations</div>
+                        </div>
+                        <svg class="w-4 h-4 shrink-0 text-graphite dark:text-stoneMuted group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
+                    </a>
+
+                    <a href="https://www.credly.com/badges/e92817f2-7b49-458f-9231-60e43209c9fc/public_url" target="_blank" rel="noopener noreferrer" class="instrument-card tilt-card rounded-2xl p-5 flex items-center justify-between gap-3 group">
+                        <div>
+                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-terracotta">(ISC)&sup2;</div>
+                            <div class="text-sm font-bold text-ink dark:text-boneText mt-1 group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-colors">Certified in Cybersecurity (CC)</div>
+                        </div>
+                        <svg class="w-4 h-4 shrink-0 text-graphite dark:text-stoneMuted group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
+                    </a>
+
+                    <a href="https://api.accredible.com/v1/obi/badge_assertions/6c01c95e-4a3a-45c8-b4f2-288516b9c9b7" target="_blank" rel="noopener noreferrer" class="instrument-card tilt-card rounded-2xl p-5 flex items-center justify-between gap-3 group">
+                        <div>
+                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-vermilion dark:text-vermilionDark">INE Security</div>
+                            <div class="text-sm font-bold text-ink dark:text-boneText mt-1 group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-colors">Junior Penetration Tester (eJPT)</div>
+                        </div>
+                        <svg class="w-4 h-4 shrink-0 text-graphite dark:text-stoneMuted group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
+                    </a>
+
+                    <a href="https://www.credly.com/badges/de6d52c8-46c2-455e-8c39-d6e0abcdb34e/public_url" target="_blank" rel="noopener noreferrer" class="instrument-card tilt-card rounded-2xl p-5 flex items-center justify-between gap-3 group">
+                        <div>
+                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-terracotta">Google</div>
+                            <div class="text-sm font-bold text-ink dark:text-boneText mt-1 group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-colors">Cybersecurity Certificate V2</div>
+                        </div>
+                        <svg class="w-4 h-4 shrink-0 text-graphite dark:text-stoneMuted group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Direct Contact CTA -->
+            <div class="instrument-card rounded-[24px] sm:rounded-[32px] p-6 sm:p-14 text-center">
+                <h3 class="text-[clamp(1.75rem,6.5vw,3rem)] font-bold tracking-tight text-ink dark:text-boneText">
+                    Let's build <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">decisive</span> defense.
+                </h3>
+                <p class="text-sm sm:text-base text-graphite dark:text-stoneMuted max-w-lg mx-auto mt-4 leading-relaxed">
+                    Whether it's multi-engine threat hunting, detection engineering, or SOAR automation — my inbox is always open.
+                </p>
+
+                <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                    <a href="mailto:aniketsaha81@gmail.com" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-ink hover:bg-vermilion dark:bg-boneText dark:hover:bg-vermilionDark text-bone dark:text-charcoal dark:hover:text-white font-semibold text-sm transition-colors active:scale-95">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span>aniketsaha81@gmail.com</span>
+                    </a>
+
+                    <button type="button" onclick="copyEmail()" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-full bg-paper/80 hover:bg-stoneBorder/50 dark:bg-charcoal/80 dark:hover:bg-hairlineDark text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark font-mono text-xs font-semibold transition-colors active:scale-95">
+                        <svg class="w-3.5 h-3.5 text-vermilion dark:text-vermilionDark shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span>Copy Email</span>
+                    </button>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                    <a href="https://github.com/Nemesisatwork" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-xs font-mono text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText bg-paper/80 dark:bg-charcoal/80 border border-stoneBorder dark:border-hairlineDark transition-colors">
+                        <span>GitHub / @Nemesisatwork</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/aniketsaha07/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full text-xs font-mono text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText bg-paper/80 dark:bg-charcoal/80 border border-stoneBorder dark:border-hairlineDark transition-colors">
+                        <span>LinkedIn / aniketsaha07</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 border-t border-stoneBorder/70 dark:border-hairlineDark/80 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-graphite dark:text-stoneMuted">
+            <div>&copy; 2026 Aniket Saha</div>
+            <div>Detection Engineering &bull; KQL / SPL / CQL &bull; Security Automation</div>
+        </div>
+    </footer>
+
+    <!-- ==================== REPOSITORY DETAIL MODAL (BOTTOM SHEET ON MOBILE) ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-[70] hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/60 dark:bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="instrument-card relative w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92dvh] sm:max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="sticky top-0 z-10 flex items-start justify-between gap-3 p-5 sm:p-6 border-b border-stoneBorder dark:border-hairlineDark bg-bone/95 dark:bg-carbon/95 backdrop-blur-md">
+                <div class="min-w-0">
+                    <span id="modal-badge" class="font-mono text-[11px] uppercase tracking-wider text-vermilion dark:text-vermilionDark font-semibold"></span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-ink dark:text-boneText mt-1 break-words"></h3>
+                </div>
+                <button type="button" onclick="closeProjectModal()" aria-label="Close modal" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] shrink-0 rounded-full text-graphite dark:text-stoneMuted hover:bg-paper dark:hover:bg-charcoal transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
+                <p id="modal-summary" class="text-sm sm:text-base text-graphite dark:text-stoneMuted leading-relaxed"></p>
+                <div id="modal-meta" class="grid grid-cols-2 gap-3 text-xs font-mono"></div>
+                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="px-5 sm:px-6 py-4 bg-paper/90 dark:bg-charcoal/90 border-t border-stoneBorder dark:border-hairlineDark flex items-center justify-end gap-3" style="padding-bottom: max(1rem, env(safe-area-inset-bottom));">
+                <button type="button" onclick="closeProjectModal()" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-mono text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText transition-colors">Close</button>
+                <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full text-xs font-mono font-semibold bg-ink dark:bg-vermilionDark text-bone dark:text-white transition-colors">
+                    <span>View on GitHub</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300" role="status" aria-live="polite">
+        <div class="flex items-center gap-2.5 px-4 py-3 rounded-full bg-ink dark:bg-boneText text-bone dark:text-charcoal shadow-xl font-mono text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
+            <span id="toast-message">Copied to clipboard</span>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE PRECISION ENGINE ==================== -->
+    <script>
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // ---------------------------------------------------------
+        // 1. FULL-PAGE AMBIENT BACKGROUND: PROCEDURAL CANVAS + VIDEO TAKEOVER
+        // ---------------------------------------------------------
+        function initAmbientBackground() {
+            const canvas = document.getElementById('ambient-fallback-canvas');
+            const video = document.getElementById('ambient-bg-video');
+            const motionBtn = document.getElementById('motion-toggle');
+            const motionDot = document.getElementById('motion-dot');
+            const motionLabel = document.getElementById('motion-label');
+
+            let videoActive = false;
+            let rafId = null;
+            let t = 0;
+
+            // Procedural Swiss Topographic Contour Waves + Vermilion Telemetry Pulse
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            let cw = 0, ch = 0, dpr = 1;
+
+            function resizeBgCanvas() {
+                if (!canvas || !ctx) return;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                cw = window.innerWidth;
+                ch = window.innerHeight;
+                canvas.width = Math.floor(cw * dpr);
+                canvas.height = Math.floor(ch * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function drawTopography() {
+                if (!ctx || videoActive || document.documentElement.classList.contains('motion-off')) {
+                    rafId = null;
+                    return;
+                }
+                const isDark = document.documentElement.classList.contains('dark');
+                ctx.clearRect(0, 0, cw, ch);
+
+                const lineColor = isDark ? 'rgba(244, 241, 234, 0.085)' : 'rgba(21, 20, 18, 0.08)';
+                const pulseColor = isDark ? 'rgba(240, 83, 50, 0.55)' : 'rgba(217, 68, 38, 0.48)';
+
+                // Delicate Topographic Contour Lines
+                const contours = 9;
+                ctx.lineWidth = 1;
+                for (let i = 0; i < contours; i++) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = lineColor;
+                    const baseY = (ch / (contours + 1)) * (i + 1);
+                    for (let x = 0; x <= cw; x += 18) {
+                        const y = baseY
+                            + Math.sin(x * 0.0032 + t * 0.45 + i * 0.85) * 34
+                            + Math.cos(x * 0.0065 - t * 0.3 + i * 1.3) * 16;
+                        if (x === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                }
+
+                // Razor-Thin Vermilion Telemetry Pulse Line
+                const pulseY = ch * 0.46;
+                const sweepX = ((t * 110) % (cw + 360)) - 180;
+                ctx.beginPath();
+                ctx.strokeStyle = pulseColor;
+                ctx.lineWidth = 1.6;
+                for (let x = Math.max(0, sweepX - 180); x <= Math.min(cw, sweepX + 180); x += 4) {
+                    const dist = (x - sweepX) / 55;
+                    const spike = Math.exp(-dist * dist) * Math.sin(dist * 3.2) * 36;
+                    const y = pulseY + spike + Math.sin(x * 0.004 + t * 0.5) * 14;
+                    if (x === Math.max(0, sweepX - 180)) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                t += 0.012;
+                rafId = requestAnimationFrame(drawTopography);
+            }
+
+            function startFallbackLoop() {
+                if (videoActive || document.documentElement.classList.contains('motion-off')) return;
+                if (!rafId) rafId = requestAnimationFrame(drawTopography);
+            }
+
+            function syncMotionUI() {
+                const isOff = document.documentElement.classList.contains('motion-off');
+                if (motionDot) {
+                    motionDot.className = isOff
+                        ? 'w-2 h-2 sm:w-1.5 sm:h-1.5 rounded-full bg-graphite/40 dark:bg-stoneMuted/40'
+                        : 'w-2 h-2 sm:w-1.5 sm:h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark';
+                }
+                if (motionLabel) motionLabel.textContent = isOff ? 'Static' : 'Motion';
+                if (motionBtn) motionBtn.setAttribute('aria-pressed', String(!isOff));
+
+                if (videoActive && video) {
+                    if (isOff) video.pause();
+                    else video.play().catch(() => {});
+                } else {
+                    if (isOff && rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    } else if (!isOff) {
+                        startFallbackLoop();
+                    }
+                }
+            }
+
+            function activateVideo() {
+                if (videoActive || !video) return;
+                videoActive = true;
+                video.classList.add('is-ready');
+                if (canvas) canvas.classList.add('is-hidden');
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                syncMotionUI();
+            }
+
+            resizeBgCanvas();
+            window.addEventListener('resize', resizeBgCanvas);
+
+            if (video) {
+                video.addEventListener('playing', activateVideo, { once: true });
+                video.addEventListener('canplay', () => {
+                    if (!document.documentElement.classList.contains('motion-off')) {
+                        video.play().then(activateVideo).catch(() => {});
+                    }
+                }, { once: true });
+
+                // Smooth 0.7s fade-out/in loop crossfade
+                video.addEventListener('timeupdate', () => {
+                    if (!videoActive || !video.duration || isNaN(video.duration)) return;
+                    const remaining = video.duration - video.currentTime;
+                    if (remaining <= 0.7) {
+                        video.classList.add('is-fading');
+                    } else if (video.classList.contains('is-fading') && video.currentTime < 1.2) {
+                        video.classList.remove('is-fading');
+                    }
+                });
+            }
+
+            if (motionBtn) {
+                motionBtn.addEventListener('click', () => {
+                    const isNowOff = document.documentElement.classList.toggle('motion-off');
+                    try { localStorage.setItem('portfolio-motion', isNowOff ? 'off' : 'on'); } catch (e) {}
+                    syncMotionUI();
+                    showToast(isNowOff ? 'Background motion paused' : 'Background motion enabled');
+                });
+            }
+
+            syncMotionUI();
+            startFallbackLoop();
+        }
+
+        // ---------------------------------------------------------
+        // 2. HERO LIVE CANVAS: MULTI-ENGINE SIGNAL ISOLATOR
+        // ---------------------------------------------------------
+        const engineProfiles = {
+            kql: { label: 'Microsoft Sentinel / XDR', technique: 'T1059.001', freqA: 0.042, freqB: 0.095, signalAmp: 0.34, packets: ['T1059.001', 'T1204.002', 'LOLBin'] },
+            spl: { label: 'Splunk Enterprise', technique: 'T1558.003', freqA: 0.058, freqB: 0.125, signalAmp: 0.30, packets: ['T1558.003', '4769/RC4', 'SPN-Spike'] },
+            cql: { label: 'CrowdStrike Falcon', technique: 'T1003.001', freqA: 0.036, freqB: 0.082, signalAmp: 0.38, packets: ['T1003.001', 'LSASS', 'Lineage'] }
+        };
+        let activeIsoEngine = 'kql';
+
+        function initSignalIsolator() {
+            const canvas = document.getElementById('signal-isolator-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            let w = 0, h = 0, dpr = 1, phase = 0;
+            const particles = Array.from({ length: 22 }, (_, i) => ({
+                x: Math.random(),
+                yOffset: (Math.random() - 0.5) * 0.65,
+                speed: 0.0022 + Math.random() * 0.0028,
+                isThreat: i % 5 === 0,
+                tagIdx: i % 3
+            }));
+
+            function resize() {
+                const rect = canvas.getBoundingClientRect();
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = Math.max(1, rect.width);
+                h = Math.max(1, rect.height);
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            resize();
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(() => { resize(); if (reducedMotion) draw(); }).observe(canvas.parentElement || canvas);
+            } else {
+                window.addEventListener('resize', resize);
+            }
+
+            function draw() {
+                const isDark = document.documentElement.classList.contains('dark');
+                const isCompact = w < 520;
+                const prof = engineProfiles[activeIsoEngine];
+                const midX = w * 0.5;
+                const midY = h * 0.56;
+
+                const gridColor = isDark ? 'rgba(244, 241, 234, 0.06)' : 'rgba(21, 20, 18, 0.06)';
+                const noiseColor = isDark ? 'rgba(158, 152, 142, 0.35)' : 'rgba(92, 88, 80, 0.32)';
+                const signalColor = isDark ? '#F05332' : '#D94426';
+                const gateColor = isDark ? 'rgba(240, 83, 50, 0.55)' : 'rgba(217, 68, 38, 0.50)';
+                const tagBg = isDark ? 'rgba(26, 24, 22, 0.92)' : 'rgba(250, 248, 243, 0.92)';
+
+                ctx.clearRect(0, 0, w, h);
+
+                // Grid lines
+                ctx.strokeStyle = gridColor;
+                ctx.lineWidth = 1;
+                for (let gx = 0; gx < w; gx += 36) {
+                    ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+                }
+                ctx.beginPath(); ctx.moveTo(0, midY); ctx.lineTo(w, midY); ctx.stroke();
+
+                // Left: Noisy raw telemetry
+                for (let layer = 0; layer < 3; layer++) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = noiseColor;
+                    ctx.lineWidth = layer === 0 ? 1.4 : 1;
+                    for (let x = 0; x <= midX; x += 3) {
+                        const n = Math.sin(x * prof.freqA + phase * (1.2 + layer * 0.4) + layer * 2) * (h * 0.14)
+                                + Math.cos(x * prof.freqB - phase * 2.1 + layer) * (h * 0.09)
+                                + Math.sin(x * 0.18 + phase * 3.1) * (h * 0.03);
+                        const y = midY + n * (1 - layer * 0.18);
+                        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                    }
+                    ctx.stroke();
+                }
+
+                // Right: Isolated Signal Vermilion wave
+                ctx.beginPath();
+                ctx.strokeStyle = signalColor;
+                ctx.lineWidth = 2.2;
+                for (let x = midX; x <= w; x += 3) {
+                    const progress = (x - midX) / (w - midX);
+                    const pulse = Math.sin(x * 0.032 - phase * 1.8) * (h * prof.signalAmp * 0.55) * Math.sin(progress * Math.PI);
+                    const y = midY + pulse;
+                    if (x === midX) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Detection Gate
+                ctx.save();
+                ctx.strokeStyle = gateColor;
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath(); ctx.moveTo(midX, 26); ctx.lineTo(midX, h - 12); ctx.stroke();
+                ctx.restore();
+
+                // Packets
+                particles.forEach(p => {
+                    if (!reducedMotion) {
+                        p.x += p.speed;
+                        if (p.x > 1.04) p.x = -0.04;
+                    }
+                    const px = p.x * w;
+                    if (px < midX) {
+                        const py = midY + p.yOffset * h * 0.72 + Math.sin(phase * 2 + px * 0.05) * 6;
+                        ctx.fillStyle = p.isThreat ? gateColor : noiseColor;
+                        ctx.beginPath();
+                        ctx.arc(px, py, p.isThreat ? (isCompact ? 2.6 : 3.2) : (isCompact ? 1.8 : 2.1), 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (p.isThreat) {
+                        const progress = (px - midX) / (w - midX);
+                        const py = midY + Math.sin(px * 0.032 - phase * 1.8) * (h * prof.signalAmp * 0.55) * Math.sin(progress * Math.PI);
+                        ctx.fillStyle = signalColor;
+                        ctx.beginPath();
+                        ctx.arc(px, py, isCompact ? 3.0 : 3.8, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        const tag = prof.packets[p.tagIdx];
+                        ctx.font = isCompact ? '600 9px "JetBrains Mono", monospace' : '600 10px "JetBrains Mono", monospace';
+                        const padX = isCompact ? 8 : 10;
+                        const boxH = isCompact ? 14 : 16;
+                        const tw = ctx.measureText(tag).width + padX;
+                        const bx = Math.max(midX + 4, Math.min(w - tw - 6, px + 6));
+                        const by = Math.max(28, Math.min(h - boxH - 6, py - (boxH + 2)));
+                        ctx.fillStyle = tagBg;
+                        ctx.strokeStyle = gateColor;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        if (ctx.roundRect) ctx.roundRect(bx, by, tw, boxH, 4);
+                        else ctx.rect(bx, by, tw, boxH);
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.fillStyle = signalColor;
+                        ctx.fillText(tag, bx + padX / 2, by + (isCompact ? 10 : 11.5));
+                    }
+                });
+
+                if (!reducedMotion) {
+                    phase += 0.035;
+                    requestAnimationFrame(draw);
+                }
+            }
+
+            draw();
+
+            document.querySelectorAll('.engine-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeIsoEngine = btn.dataset.engine;
+                    const prof = engineProfiles[activeIsoEngine];
+                    document.getElementById('isolator-engine-label').textContent = prof.label;
+                    document.getElementById('isolator-technique').textContent = prof.technique;
+
+                    document.querySelectorAll('.engine-pill').forEach(b => {
+                        const active = b === btn;
+                        b.className = active
+                            ? 'engine-pill min-h-[36px] sm:min-h-[30px] min-w-[44px] px-3 py-1 rounded-full font-mono text-[11px] font-semibold bg-ink text-bone dark:bg-vermilionDark dark:text-white transition-all'
+                            : 'engine-pill min-h-[36px] sm:min-h-[30px] min-w-[44px] px-3 py-1 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText transition-all';
+                    });
+                    if (reducedMotion) draw();
+                });
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 3. HUNT WORKBENCH SIMULATION & COPY QUERY
+        // ---------------------------------------------------------
+        const workbenchMeta = {
+            kql: {
+                mitre: 'T1204.002 • T1059.001',
+                title: 'ClickFix / LOLBin Execution with Public Egress',
+                scanned: 14820, suppressed: '14,818', hits: '2',
+                output: '<strong>HOST:</strong> FIN-WKSTN-042 &bull; <strong>PROC:</strong> explorer.exe &rarr; mshta.exe &rarr; powershell.exe -enc ... &bull; <strong>EGRESS:</strong> 185.220.x.x:443 (Blocked &amp; Host Isolated)'
+            },
+            spl: {
+                mitre: 'T1558.003 • Kerberoasting',
+                title: 'RC4 Ticket Request Spike & Anomalous Host Correlation',
+                scanned: 28410, suppressed: '28,409', hits: '1',
+                output: '<strong>ACCOUNT:</strong> svc_audit_ro &bull; <strong>SRC:</strong> 10.24.18.91 &bull; <strong>UNIQUE SPNs:</strong> 19 (RC4 / 0x17) in 42s &bull; <strong>SEVERITY:</strong> HIGH (Credential Reset Triggered)'
+            },
+            cql: {
+                mitre: 'T1003.001 • LSASS Access',
+                title: 'Credential Access & Suspicious Parent-Child Lineage',
+                scanned: 19650, suppressed: '19,649', hits: '1',
+                output: '<strong>HOST:</strong> APP-SRV-11 &bull; <strong>LINEAGE:</strong> wmiprvse.exe &rarr; rundll32.exe comsvcs.dll, MiniDump &bull; <strong>ACTION:</strong> Process Terminated &amp; Forensics Captured'
+            }
+        };
+        let activeWorkbenchTab = 'kql';
+        let simTimer = null;
+
+        function updateWorkbenchHeader(lang) {
+            activeWorkbenchTab = lang;
+            const m = workbenchMeta[lang];
+            if (!m) return;
+            document.getElementById('wb-mitre-badge').textContent = m.mitre;
+            document.getElementById('wb-query-title').textContent = m.title;
+            document.getElementById('simulation-output').classList.add('hidden');
+            if (simTimer) clearInterval(simTimer);
+        }
+
+        function copyActiveQuery() {
+            const pre = document.querySelector(`[data-panel-group="workbench-tabs"][data-panel="${activeWorkbenchTab}"]`);
+            if (!pre) return;
+            copyTextToClipboard(pre.innerText, `${activeWorkbenchTab.toUpperCase()} query copied`);
+        }
+
+        function simulateHunt() {
+            const m = workbenchMeta[activeWorkbenchTab];
+            const drawer = document.getElementById('simulation-output');
+            const bar = document.getElementById('sim-progress-bar');
+            const counter = document.getElementById('sim-event-counter');
+            const status = document.getElementById('sim-status-text');
+            const results = document.getElementById('sim-results');
+
+            drawer.classList.remove('hidden');
+            results.classList.add('hidden');
+            bar.style.width = '0%';
+            counter.textContent = '0';
+            status.textContent = `Running ${activeWorkbenchTab.toUpperCase()} detection logic across live telemetry...`;
+
+            if (simTimer) clearInterval(simTimer);
+            let step = 0;
+            const totalSteps = 18;
+            simTimer = setInterval(() => {
+                step++;
+                const pct = Math.min(100, Math.round((step / totalSteps) * 100));
+                bar.style.width = `${pct}%`;
+                counter.textContent = Math.round((pct / 100) * m.scanned).toLocaleString();
+                if (step >= totalSteps) {
+                    clearInterval(simTimer);
+                    status.textContent = `Hunt complete — isolated ${m.hits} high-fidelity detection(s).`;
+                    document.getElementById('sim-suppressed').textContent = m.suppressed;
+                    document.getElementById('sim-hits').textContent = m.hits;
+                    document.getElementById('sim-result-body').innerHTML = m.output;
+                    results.classList.remove('hidden');
+                }
+            }, 45);
+        }
+
+        // ---------------------------------------------------------
+        // 4. ARSENAL TECHNICAL SPECIFICATION MATRIX (5 DOMAINS)
+        // ---------------------------------------------------------
+        const arsenalDomains = [
+            {
+                code: '01',
+                title: 'SIEM & Analytics',
+                summary: 'Correlation engineering, multi-source log normalization, and executive SOC telemetry reporting.',
+                items: [
+                    { name: 'Microsoft Sentinel', context: 'KQL analytics & hunting' },
+                    { name: 'Splunk', context: 'SPL queries & SLA dashboards' },
+                    { name: 'KQL', context: 'Sentinel & Defender XDR' },
+                    { name: 'SPL', context: 'Splunk Enterprise hunting' },
+                    { name: 'Log Analytics', context: 'Workspace ingestion & tuning' }
+                ]
+            },
+            {
+                code: '02',
+                title: 'EDR / XDR',
+                summary: 'Endpoint process lineage investigation, identity telemetry correlation, and rapid host containment.',
+                items: [
+                    { name: 'Microsoft Defender XDR', context: 'Unified XDR investigation' },
+                    { name: 'CrowdStrike Falcon', context: 'Endpoint & IDP triage' },
+                    { name: 'CQL', context: 'Falcon LogScale hunting' },
+                    { name: 'Endpoint Telemetry', context: 'Process, registry & egress' }
+                ]
+            },
+            {
+                code: '03',
+                title: 'Detection & Response',
+                summary: 'Hypothesis-driven hunting mapped cleanly to adversary tradecraft and structured incident response.',
+                items: [
+                    { name: 'MITRE ATT&CK Mapping', context: 'TTP coverage & gap analysis' },
+                    { name: 'Behavioral Hunting', context: 'Adversary lineage & anomalies' },
+                    { name: 'Incident Triage', context: 'Tier 2 escalation & containment' },
+                    { name: 'Playbook Engineering', context: 'Repeatable SOPs & runbooks' }
+                ]
+            },
+            {
+                code: '04',
+                title: 'Network / Identity / Email',
+                summary: 'Cross-layer telemetry analysis spanning identity providers, email defense, and perimeter traffic.',
+                items: [
+                    { name: 'Microsoft Entra ID', context: 'Sign-in & token telemetry' },
+                    { name: 'Defender for Office 365', context: 'Phishing & email telemetry' },
+                    { name: 'Network Traffic & DNS Analysis', context: 'Egress & C2 correlation' },
+                    { name: 'Identity Protection', context: 'Risky sign-ins & AiTM defense' }
+                ]
+            },
+            {
+                code: '05',
+                title: 'Cloud & Automation',
+                summary: 'SOAR playbooks, custom enrichment parsers, and reporting pipelines that eliminate manual toil.',
+                items: [
+                    { name: 'Microsoft 365 / Azure', context: 'Cloud telemetry & defense' },
+                    { name: 'Python', context: 'Automation & log parsers' },
+                    { name: 'PowerShell', context: 'Endpoint & response scripts' },
+                    { name: 'Azure Logic Apps', context: 'SOAR triage playbooks' },
+                    { name: 'VBA', context: 'Automated SOC reporting' },
+                    { name: 'Linux & Windows', context: 'OS internals & telemetry' }
+                ]
+            }
+        ];
+
+        let activeArsenalIdx = 0;
+
+        function buildSpecModuleHtml(domainCode, item, itemIdx) {
+            const letter = String.fromCharCode(65 + itemIdx);
+            return `
+                <div class="spec-module p-5 flex flex-col justify-between min-h-[104px]">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] font-semibold tracking-wider text-vermilion dark:text-vermilionDark">${domainCode}.${letter}</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-stoneBorder dark:bg-hairlineDark"></span>
+                    </div>
+                    <div class="mt-3">
+                        <div class="text-sm sm:text-[15px] font-bold text-ink dark:text-boneText leading-snug">${escapeHtml(item.name)}</div>
+                        <div class="font-mono text-[11px] text-graphite dark:text-stoneMuted mt-1">${escapeHtml(item.context)}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initArsenalMatrix() {
+            const rail = document.getElementById('arsenal-rail');
+            const indicator = document.getElementById('arsenal-rail-indicator');
+            const stageIndex = document.getElementById('arsenal-stage-index');
+            const stageTitle = document.getElementById('arsenal-stage-title');
+            const stageSummary = document.getElementById('arsenal-stage-summary');
+            const stageCount = document.getElementById('arsenal-stage-count');
+            const specGrid = document.getElementById('arsenal-spec-grid');
+            const allView = document.getElementById('arsenal-all-view');
+            const btnFocused = document.getElementById('arsenal-mode-focused');
+            const btnAll = document.getElementById('arsenal-mode-all');
+            const focusedView = document.getElementById('arsenal-focused-view');
+            if (!rail || !specGrid) return;
+
+            const buttons = arsenalDomains.map((d, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('role', 'tab');
+                btn.className = 'arsenal-rail-btn min-h-[54px] text-left px-3.5 py-3 lg:pl-5 lg:pr-4 lg:py-3.5 rounded-xl lg:rounded-none border border-stoneBorder dark:border-hairlineDark lg:border-0 transition-colors flex items-start justify-between gap-2 backdrop-blur-sm';
+                btn.innerHTML = `
+                    <div>
+                        <div class="font-mono text-[10px] tracking-wider text-vermilion dark:text-vermilionDark font-semibold">${d.code}</div>
+                        <div class="text-xs sm:text-sm font-semibold mt-0.5 leading-snug">${escapeHtml(d.title)}</div>
+                    </div>
+                    <span class="font-mono text-[10px] text-graphite dark:text-stoneMuted shrink-0 mt-0.5">${d.items.length}</span>
+                `;
+                rail.appendChild(btn);
+                return btn;
+            });
+
+            function positionRailIndicator(btn) {
+                if (!indicator || !btn) return;
+                indicator.style.height = `${Math.max(16, btn.offsetHeight - 12)}px`;
+                indicator.style.transform = `translateY(${btn.offsetTop + 6}px)`;
+            }
+
+            function selectDomain(idx, focus = false) {
+                activeArsenalIdx = idx;
+                const domain = arsenalDomains[idx];
+                buttons.forEach((b, i) => {
+                    const active = i === idx;
+                    b.setAttribute('aria-selected', String(active));
+                    b.setAttribute('tabindex', active ? '0' : '-1');
+                    b.classList.toggle('bg-bone/85', active);
+                    b.classList.toggle('dark:bg-carbon/85', active);
+                    b.classList.toggle('border-vermilion', active);
+                    b.classList.toggle('dark:border-vermilionDark', active);
+                    b.classList.toggle('text-ink', active);
+                    b.classList.toggle('dark:text-boneText', active);
+                    b.classList.toggle('text-graphite', !active);
+                    b.classList.toggle('dark:text-stoneMuted', !active);
+                });
+                positionRailIndicator(buttons[idx]);
+                if (focus) buttons[idx].focus();
+                stageIndex.textContent = domain.code;
+                stageTitle.textContent = domain.title;
+                stageSummary.textContent = domain.summary;
+                stageCount.textContent = `${domain.items.length} Modules`;
+                specGrid.innerHTML = domain.items.map((item, i) => buildSpecModuleHtml(domain.code, item, i)).join('');
+            }
+
+            buttons.forEach((btn, idx) => {
+                btn.addEventListener('click', () => selectDomain(idx));
+                btn.addEventListener('keydown', e => {
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectDomain((idx + 1) % buttons.length, true); }
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); selectDomain((idx - 1 + buttons.length) % buttons.length, true); }
+                });
+            });
+
+            allView.innerHTML = arsenalDomains.map(d => `
+                <div>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-4 border-b border-stoneBorder dark:border-hairlineDark">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-xs font-semibold text-vermilion dark:text-vermilionDark">${d.code}</span>
+                            <h3 class="text-lg font-bold text-ink dark:text-boneText">${escapeHtml(d.title)}</h3>
+                            <span class="hidden md:inline text-xs text-graphite dark:text-stoneMuted pl-2 border-l border-stoneBorder dark:border-hairlineDark">${escapeHtml(d.summary)}</span>
+                        </div>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-graphite dark:text-stoneMuted">${d.items.length} Modules</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-stoneBorder dark:bg-hairlineDark border border-stoneBorder dark:border-hairlineDark">
+                        ${d.items.map((item, i) => buildSpecModuleHtml(d.code, item, i)).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            function setMode(mode) {
+                const isFocused = mode === 'focused';
+                focusedView.classList.toggle('hidden', !isFocused);
+                allView.classList.toggle('hidden', isFocused);
+                btnFocused.className = isFocused
+                    ? 'min-h-[38px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-bone dark:bg-vermilionDark dark:text-white transition-all'
+                    : 'min-h-[38px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText transition-all';
+                btnAll.className = !isFocused
+                    ? 'min-h-[38px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-bone dark:bg-vermilionDark dark:text-white transition-all'
+                    : 'min-h-[38px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText transition-all';
+                if (isFocused) requestAnimationFrame(() => positionRailIndicator(buttons[activeArsenalIdx]));
+            }
+
+            btnFocused.addEventListener('click', () => setMode('focused'));
+            btnAll.addEventListener('click', () => setMode('all'));
+            window.addEventListener('resize', () => positionRailIndicator(buttons[activeArsenalIdx]));
+            selectDomain(0);
+        }
+
+        // ---------------------------------------------------------
+        // 5. LIVE GITHUB SYNC + VERIFIED FALLBACKS
+        // ---------------------------------------------------------
+        const fallbackRepos = [
+            {
+                id: 'kql-threat-hunting',
+                title: 'kql-threat-hunting',
+                category: 'detection',
+                summary: 'Production-ready KQL threat hunting queries for Microsoft Sentinel and Defender XDR mapped to MITRE ATT&CK techniques, covering ClickFix, LOLBins, and persistence.',
+                language: 'KQL',
+                stars: 0,
+                updated: '2026',
+                tags: ['KQL', 'Microsoft Sentinel', 'Defender XDR', 'MITRE ATT&CK'],
+                github: 'https://github.com/Nemesisatwork/kql-threat-hunting'
+            },
+            {
+                id: 'defender-xdr-soar-pipeline',
+                title: 'defender-xdr-soar-pipeline',
+                category: 'automation',
+                summary: 'Automated detection enrichment and SOAR response pipeline integrating Microsoft Defender XDR telemetry with Azure Logic Apps and Python triage workflows.',
+                language: 'Python',
+                stars: 0,
+                updated: '2026',
+                tags: ['SOAR', 'Defender XDR', 'Azure Logic Apps', 'Python'],
+                github: 'https://github.com/Nemesisatwork/defender-xdr-soar-pipeline'
+            }
+        ];
+
+        let publicRepos = [...fallbackRepos];
+
+        function classifyRepo(repo) {
+            const text = `${repo.name} ${repo.description || ''} ${(repo.topics || []).join(' ')}`.toLowerCase();
+            if (/(kql|spl|cql|hunt|detect|mitre|siem|yara|sigma|threat)/.test(text)) return 'detection';
+            return 'automation';
+        }
+
+        async function syncGitHubRepos() {
+            const statusEl = document.getElementById('github-sync-status');
+            try {
+                const res = await fetch('https://api.github.com/users/Nemesisatwork/repos?sort=updated&per_page=12', {
+                    headers: { Accept: 'application/vnd.github+json' }
+                });
+                if (!res.ok) throw new Error('GitHub API limit');
+                const data = await res.json();
+                const filtered = data.filter(r => !r.fork && !r.archived);
+                if (filtered.length) {
+                    publicRepos = filtered.map(r => ({
+                        id: r.name,
+                        title: r.name,
+                        category: classifyRepo(r),
+                        summary: r.description || 'Open-source cybersecurity detection, hunting, or automation repository.',
+                        language: r.language || 'Security',
+                        stars: r.stargazers_count || 0,
+                        updated: r.updated_at ? new Date(r.updated_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '2026',
+                        tags: (r.topics && r.topics.length ? r.topics.slice(0, 4) : [r.language || 'Security']).filter(Boolean),
+                        github: r.html_url
+                    }));
+                    if (statusEl) {
+                        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark"></span><span>Synced ${publicRepos.length} public repositories from github.com/Nemesisatwork</span>`;
+                    }
+                    renderProjects('all');
+                }
+            } catch (e) {
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span><span>Showing verified repositories from github.com/Nemesisatwork</span>`;
+                }
+            }
+        }
+
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            if (!grid) return;
+            const list = filter === 'all' ? publicRepos : publicRepos.filter(r => r.category === filter);
+            grid.innerHTML = '';
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full p-8 text-center font-mono text-xs text-graphite dark:text-stoneMuted instrument-card rounded-2xl">No public repositories in this category yet.</div>`;
+                return;
+            }
+
+            list.forEach(repo => {
+                const card = document.createElement('article');
+                card.className = 'instrument-card tilt-card rounded-2xl p-6 flex flex-col justify-between';
+                const tagsHtml = (repo.tags || []).slice(0, 3).map(t =>
+                    `<span class="px-2 py-0.5 rounded font-mono text-[10px] bg-paper/80 dark:bg-charcoal/80 text-graphite dark:text-stoneMuted border border-stoneBorder dark:border-hairlineDark">${escapeHtml(t)}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                            <span class="text-vermilion dark:text-vermilionDark font-semibold uppercase tracking-wider">${repo.category === 'detection' ? 'Detection & Hunting' : 'SOAR & Tooling'}</span>
+                            <span class="text-graphite dark:text-stoneMuted">${escapeHtml(repo.language)}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-ink dark:text-boneText mt-2.5 break-words">${escapeHtml(repo.title)}</h3>
+                        <p class="text-sm text-graphite dark:text-stoneMuted mt-2 leading-relaxed line-clamp-3">${escapeHtml(repo.summary)}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stoneBorder dark:border-hairlineDark space-y-3">
+                        <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <button type="button" onclick="openProjectModal('${escapeHtml(repo.id)}')" class="min-h-[44px] inline-flex items-center text-vermilion dark:text-vermilionDark hover:underline font-semibold">Details</button>
+                            <a href="${escapeHtml(repo.github)}" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center gap-1 text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-boneText transition-colors">
+                                <span>GitHub</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            attachTiltHandlers(grid);
+        }
+
+        // ---------------------------------------------------------
+        // 6. PROJECT MODAL (CENTERED ON PC, BOTTOM SHEET ON MOBILE)
+        // ---------------------------------------------------------
+        const modal = document.getElementById('project-modal');
+        function openProjectModal(id) {
+            const repo = publicRepos.find(r => r.id === id);
+            if (!repo) return;
+            document.getElementById('modal-badge').textContent = repo.category === 'detection' ? 'Detection & Hunting' : 'SOAR & Tooling';
+            document.getElementById('modal-title').textContent = repo.title;
+            document.getElementById('modal-summary').textContent = repo.summary;
+            document.getElementById('modal-meta').innerHTML = `
+                <div class="p-3 rounded-2xl bg-paper/80 dark:bg-charcoal/80 border border-stoneBorder dark:border-hairlineDark">
+                    <div class="text-graphite dark:text-stoneMuted text-[10px] uppercase">Language</div>
+                    <div class="text-ink dark:text-boneText font-semibold mt-0.5">${escapeHtml(repo.language)}</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-paper/80 dark:bg-charcoal/80 border border-stoneBorder dark:border-hairlineDark">
+                    <div class="text-graphite dark:text-stoneMuted text-[10px] uppercase">Updated</div>
+                    <div class="text-ink dark:text-boneText font-semibold mt-0.5">${escapeHtml(repo.updated)}</div>
+                </div>
+            `;
+            document.getElementById('modal-tags').innerHTML = (repo.tags.length ? repo.tags : [repo.language]).map(t =>
+                `<span class="px-2.5 py-1 rounded-lg font-mono text-xs bg-paper/80 dark:bg-charcoal/80 text-ink dark:text-boneText border border-stoneBorder dark:border-hairlineDark">${escapeHtml(t)}</span>`
+            ).join('');
+            document.getElementById('modal-github').href = repo.github;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        modal.addEventListener('click', e => { if (e.target === modal) closeProjectModal(); });
+
+        // ---------------------------------------------------------
+        // 7. SPRING-ANIMATED SLIDING TABS (ARIA + KEYBOARD)
+        // ---------------------------------------------------------
+        function initSlidingTabs() {
+            document.querySelectorAll('[data-tab-group]').forEach(track => {
+                const group = track.dataset.tabGroup;
+                const pill = track.querySelector('.tab-pill');
+                const tabs = Array.from(track.querySelectorAll('[role="tab"]'));
+
+                function positionPill(btn) {
+                    if (!pill || !btn) return;
+                    pill.style.width = `${btn.offsetWidth}px`;
+                    pill.style.transform = `translateX(${btn.offsetLeft}px)`;
+                }
+
+                function activate(btn, focus = false) {
+                    const target = btn.dataset.tabTarget;
+                    tabs.forEach(t => {
+                        const active = t === btn;
+                        t.setAttribute('aria-selected', String(active));
+                        t.setAttribute('tabindex', active ? '0' : '-1');
+                        t.classList.toggle('text-bone', active);
+                        t.classList.toggle('dark:text-white', active);
+                        t.classList.toggle('text-graphite', !active);
+                        t.classList.toggle('dark:text-stoneMuted', !active);
+                    });
+                    positionPill(btn);
+                    if (focus) btn.focus();
+
+                    const panels = document.querySelectorAll(`[data-panel-group="${group}"]`);
+                    if (panels.length) {
+                        panels.forEach(p => p.classList.toggle('hidden', p.dataset.panel !== target));
+                    }
+                    if (group === 'workbench-tabs') updateWorkbenchHeader(target);
+                    if (group === 'project-filters') renderProjects(target);
+                }
+
+                tabs.forEach((btn, idx) => {
+                    btn.addEventListener('click', () => activate(btn));
+                    btn.addEventListener('keydown', e => {
+                        if (e.key === 'ArrowRight') { e.preventDefault(); activate(tabs[(idx + 1) % tabs.length], true); }
+                        if (e.key === 'ArrowLeft') { e.preventDefault(); activate(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+                    });
+                });
+
+                const initial = tabs.find(t => t.getAttribute('aria-selected') === 'true') || tabs[0];
+                if (initial) requestAnimationFrame(() => positionPill(initial));
+                window.addEventListener('resize', () => {
+                    const curr = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+                    if (curr) positionPill(curr);
+                });
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 8. DESKTOP-ONLY 3D POINTER TILT
+        // ---------------------------------------------------------
+        function attachTiltHandlers(root = document) {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            root.querySelectorAll('.tilt-card').forEach(card => {
+                if (card.dataset.tiltBound) return;
+                card.dataset.tiltBound = 'true';
+                card.addEventListener('mousemove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const rotY = ((x / rect.width) - 0.5) * 4.2;
+                    const rotX = ((y / rect.height) - 0.5) * -4.2;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                    card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-2px)`;
+                    card.classList.add('is-tilting');
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                    card.classList.remove('is-tilting');
+                });
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 9. THEME TOGGLE, MOBILE DRAWER & CLIPBOARD UTILITIES
+        // ---------------------------------------------------------
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileCloseBtn = document.getElementById('mobile-menu-close');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        function setMobileMenu(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenu.classList.toggle('flex', open);
+            mobileBtn.setAttribute('aria-expanded', String(open));
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        mobileBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+        mobileCloseBtn.addEventListener('click', () => setMobileMenu(false));
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => setMobileMenu(false)));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                if (!modal.classList.contains('hidden')) closeProjectModal();
+                if (!mobileMenu.classList.contains('hidden')) setMobileMenu(false);
+            }
+        });
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 2600);
+        }
+
+        function copyTextToClipboard(text, toastMsg) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(toastMsg || `Copied ${text}`);
+            } catch (e) {
+                showToast(text);
+            }
+            document.body.removeChild(el);
+        }
+
+        function copyEmail() {
+            copyTextToClipboard('aniketsaha81@gmail.com', 'Copied aniketsaha81@gmail.com');
+        }
+
+        // ---------------------------------------------------------
+        // 10. BOOTSTRAP
+        // ---------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            initAmbientBackground();
+            initSignalIsolator();
+            initSlidingTabs();
+            initArsenalMatrix();
+            attachTiltHandlers(document);
+            renderProjects('all');
+            syncGitHubRepos();
+        });
+    </script>
+</body>
+</html>
