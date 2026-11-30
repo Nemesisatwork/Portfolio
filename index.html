@@ -326,6 +326,75 @@
             }
         }
 
+        /* Precision 2px Scroll-Progress Hairline */
+        #scroll-progress-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: #D94426;
+            transform: scaleX(0);
+            transform-origin: left center;
+            pointer-events: none;
+            will-change: transform;
+        }
+        html.dark #scroll-progress-bar {
+            background: #F05332;
+        }
+
+        /* Scroll-Scrubbed Converging Waterfall Headlines (Zero Opacity Traps) */
+        .waterfall-headline {
+            overflow-x: clip;
+        }
+        .wf-left,
+        .wf-right {
+            display: inline-block;
+            will-change: transform;
+        }
+        html.motion-off .wf-left,
+        html.motion-off .wf-right {
+            transform: translate3d(0, 0, 0) !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .wf-left,
+            .wf-right {
+                transform: translate3d(0, 0, 0) !important;
+            }
+        }
+
+        /* Subtle Machined-Surface Sheen (Desktop Pointer Only) */
+        .machined-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .machined-sheen::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                opacity: 0;
+                background: radial-gradient(
+                    220px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+                    rgba(21, 20, 18, 0.075),
+                    transparent 68%
+                );
+                transition: opacity 0.24s ease;
+                z-index: 2;
+            }
+            html.dark .machined-sheen::after {
+                background: radial-gradient(
+                    220px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+                    rgba(245, 242, 235, 0.095),
+                    transparent 68%
+                );
+            }
+            .machined-sheen.is-sheen-active::after {
+                opacity: 1;
+            }
+        }
+
         /* Smooth Touch Scrolling for Code Blocks */
         .code-scroll {
             -webkit-overflow-scrolling: touch;
@@ -365,7 +434,7 @@
     <!-- ==================== STICKY FROSTED GLASS HEADER ==================== -->
     <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-4 safe-header pointer-events-none">
         <div class="max-w-6xl mx-auto pointer-events-auto">
-            <div class="glass-nav flex items-center justify-between min-h-[56px] px-3 sm:px-5 rounded-full shadow-sm">
+            <div class="glass-nav relative overflow-hidden flex items-center justify-between min-h-[56px] px-3 sm:px-5 rounded-full shadow-sm">
                 <!-- Brand Mark -->
                 <a href="#hero" class="flex items-center gap-2.5 min-h-[44px] pr-1">
                     <span class="w-2.5 h-2.5 rounded-full bg-vermilion dark:bg-vermilionDark shrink-0"></span>
@@ -383,6 +452,9 @@
 
                 <!-- Controls (44x44px+ Mobile Touch Targets) -->
                 <div class="flex items-center gap-1.5 sm:gap-2">
+                    <!-- Live Monospace Section Counter (Desktop & Tablet) -->
+                    <span id="nav-section-counter" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold tracking-wider text-graphite dark:text-stoneMuted bg-paper/75 dark:bg-charcoal/75 border border-stoneLine/80 dark:border-hairlineDark/80 tabular-nums" aria-label="Current section">01 / 07</span>
+
                     <!-- Motion / Static Toggle Pill -->
                     <button id="motion-toggle" type="button" aria-label="Toggle background motion" title="Toggle Motion / Static" class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[36px] sm:px-3 rounded-full bg-paper/80 hover:bg-stoneLine/60 dark:bg-charcoal/80 dark:hover:bg-hairlineDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark transition-colors text-[10px] font-mono font-semibold active:scale-95">
                         <span id="motion-dot" class="w-2 h-2 sm:w-1.5 sm:h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
@@ -400,6 +472,9 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
                     </button>
                 </div>
+
+                <!-- Precision 2px Scroll-Progress Hairline -->
+                <div id="scroll-progress-bar" aria-hidden="true"></div>
             </div>
         </div>
     </header>
@@ -460,7 +535,7 @@
     <main class="relative z-10">
 
         <!-- ==================== 01 / INTRODUCTION (HERO + LIVE SIGNAL ISOLATOR) ==================== -->
-        <section id="hero" class="pt-28 pb-14 sm:pt-36 sm:pb-20 border-b border-stoneLine/75 dark:border-hairlineDark/80">
+        <section id="hero" data-section-num="01" class="pt-28 pb-14 sm:pt-36 sm:pb-20 border-b border-stoneLine/75 dark:border-hairlineDark/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     <!-- Left Editorial Intro -->
@@ -523,25 +598,25 @@
         </section>
 
         <!-- ==================== 02 / IMPACT METRICS (4-CARD GRID) ==================== -->
-        <section id="impact" class="py-12 sm:py-16 border-b border-stoneLine/75 dark:border-hairlineDark/80">
+        <section id="impact" data-section-num="02" class="py-12 sm:py-16 border-b border-stoneLine/75 dark:border-hairlineDark/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between mb-6">
-                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">02 / Impact Metrics</span>
-                    <span class="font-mono text-[11px] text-graphite dark:text-stoneMuted hidden sm:inline">Measured Operational Outcomes</span>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+                    <div>
+                        <span data-decode class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark whitespace-nowrap">02 / Impact Metrics</span>
+                        <h2 class="waterfall-headline text-[clamp(1.5rem,4.5vw,2rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-1.5">
+                            <span class="wf-left">Measured operational</span>
+                            <span class="wf-right font-serif italic font-normal text-vermilion dark:text-vermilionDark">outcomes.</span>
+                        </h2>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
-                        <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">01 / Volume</span>
-                        <div class="mt-3">
-                            <div class="font-mono text-[clamp(1.4rem,4.2vw,2rem)] font-bold text-ink dark:text-inkDark">
-                                <span class="metric-counter" data-target="1000" data-suffix="+">1,000+</span>
-                            </div>
+                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                             <p class="text-xs text-graphite dark:text-stoneMuted mt-1">Incidents Remediated</p>
                         </div>
                     </div>
 
-                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">02 / Tuning</span>
                         <div class="mt-3">
                             <div class="font-mono text-[clamp(1.4rem,4.2vw,2rem)] font-bold text-vermilion dark:text-vermilionDark">
@@ -551,7 +626,7 @@
                         </div>
                     </div>
 
-                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">03 / Precision</span>
                         <div class="mt-3">
                             <div class="font-mono text-[clamp(1.4rem,4.2vw,2rem)] font-bold text-ink dark:text-inkDark">
@@ -561,7 +636,7 @@
                         </div>
                     </div>
 
-                    <div class="instrument-card tilt-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">04 / Automation</span>
                         <div class="mt-3">
                             <div class="font-mono text-base sm:text-lg font-bold text-terracotta leading-tight">
@@ -575,13 +650,14 @@
         </section>
 
         <!-- ==================== 03 / ENGINE (MULTI-ENGINE HUNT WORKBENCH) ==================== -->
-        <section id="engine" class="py-14 sm:py-24 border-b border-stoneLine/75 dark:border-hairlineDark/80">
+        <section id="engine" data-section-num="03" class="py-14 sm:py-24 border-b border-stoneLine/75 dark:border-hairlineDark/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
                     <div>
-                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">03 / Engine</span>
-                        <h2 class="text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
-                            Multi-engine <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">hunt</span> workbench.
+                        <span data-decode class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark whitespace-nowrap">03 / Engine</span>
+                        <h2 class="waterfall-headline text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
+                            <span class="wf-left">Multi-engine</span>
+                            <span class="wf-right font-serif italic font-normal text-vermilion dark:text-vermilionDark">hunt workbench.</span>
                         </h2>
                     </div>
 
@@ -706,13 +782,14 @@
         </section>
 
         <!-- ==================== 04 / EXPERIENCE (STRICTLY NRI FT ONLY) ==================== -->
-        <section id="experience" class="py-14 sm:py-24 border-b border-stoneLine/75 dark:border-hairlineDark/80">
+        <section id="experience" data-section-num="04" class="py-14 sm:py-24 border-b border-stoneLine/75 dark:border-hairlineDark/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-12">
                     <div>
-                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">04 / Experience</span>
-                        <h2 class="text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
-                            Nomura Research Institute <span class="font-serif italic font-normal text-graphite dark:text-stoneMuted">Financial Technologies</span>
+                        <span data-decode class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark whitespace-nowrap">04 / Experience</span>
+                        <h2 class="waterfall-headline text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
+                            <span class="wf-left">Nomura Research Institute</span>
+                            <span class="wf-right font-serif italic font-normal text-vermilion dark:text-vermilionDark">Financial Technologies</span>
                         </h2>
                     </div>
                     <span class="font-mono text-xs text-graphite dark:text-stoneMuted">Aug 2023 &mdash; Present</span>
@@ -778,13 +855,14 @@
         </section>
 
         <!-- ==================== 05 / ARSENAL (SWISS TECHNICAL SPECIFICATION MATRIX) ==================== -->
-        <section id="arsenal" class="py-14 sm:py-24 border-b border-stoneLine/75 dark:border-hairlineDark/80">
+        <section id="arsenal" data-section-num="05" class="py-14 sm:py-24 border-b border-stoneLine/75 dark:border-hairlineDark/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 sm:pb-8 border-b border-stoneLine dark:border-hairlineDark">
                     <div>
-                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">05 / Arsenal</span>
-                        <h2 class="text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
-                            Operational <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">capabilities</span>.
+                        <span data-decode class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark whitespace-nowrap">05 / Arsenal</span>
+                        <h2 class="waterfall-headline text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
+                            <span class="wf-left">Operational</span>
+                            <span class="wf-right font-serif italic font-normal text-vermilion dark:text-vermilionDark">capabilities.</span>
                         </h2>
                     </div>
 
@@ -828,13 +906,14 @@
         </section>
 
         <!-- ==================== 06 / OPEN SOURCE (LIVE GITHUB SYNC) ==================== -->
-        <section id="projects" class="py-14 sm:py-24 border-b border-stoneLine/75 dark:border-hairlineDark/80">
+        <section id="projects" data-section-num="06" class="py-14 sm:py-24 border-b border-stoneLine/75 dark:border-hairlineDark/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
                     <div>
-                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">06 / Open Source</span>
-                        <h2 class="text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
-                            Public <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">repositories</span> &amp; tooling.
+                        <span data-decode class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark whitespace-nowrap">06 / Open Source</span>
+                        <h2 class="waterfall-headline text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
+                            <span class="wf-left">Public</span>
+                            <span class="wf-right font-serif italic font-normal text-vermilion dark:text-vermilionDark">repositories &amp; tooling.</span>
                         </h2>
                     </div>
 
@@ -859,12 +938,13 @@
         </section>
 
         <!-- ==================== 07 / CREDENTIALS & CONTACT ==================== -->
-        <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 space-y-12 sm:space-y-16">
+        <section id="contact" data-section-num="07" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 space-y-12 sm:space-y-16">
             <div>
                 <div class="mb-6">
-                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark">07 / Credentials &amp; Contact</span>
-                    <h2 class="text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
-                        Verified <span class="font-serif italic font-normal text-vermilion dark:text-vermilionDark">certifications</span>.
+                    <span data-decode class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark whitespace-nowrap">07 / Credentials &amp; Contact</span>
+                    <h2 class="waterfall-headline text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
+                        <span class="wf-left">Verified</span>
+                        <span class="wf-right font-serif italic font-normal text-vermilion dark:text-vermilionDark">certifications.</span>
                     </h2>
                 </div>
 
@@ -918,19 +998,19 @@
 
                 <!-- Four 48x48px Tactile SVG Icon Controls -->
                 <div class="mt-6 flex items-center justify-center gap-3.5 sm:gap-4">
-                    <a href="mailto:aniketsaha81@gmail.com" aria-label="Send email to aniketsaha81@gmail.com" title="Email aniketsaha81@gmail.com" class="contact-icon-btn inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-ink hover:bg-vermilion dark:bg-inkDark dark:hover:bg-vermilionDark text-ivory dark:text-charcoal dark:hover:text-white shadow-sm active:scale-95">
+                    <a href="mailto:aniketsaha81@gmail.com" aria-label="Send email to aniketsaha81@gmail.com" title="Email aniketsaha81@gmail.com" class="contact-icon-btn machined-sheen inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-ink hover:bg-vermilion dark:bg-inkDark dark:hover:bg-vermilionDark text-ivory dark:text-charcoal dark:hover:text-white shadow-sm active:scale-95">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                     </a>
 
-                    <button type="button" onclick="copyEmail()" aria-label="Copy email address" title="Copy aniketsaha81@gmail.com" class="contact-icon-btn inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-paper/85 hover:border-vermilion dark:bg-charcoal/85 dark:hover:border-vermilionDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark active:scale-95">
+                    <button type="button" onclick="copyEmail()" aria-label="Copy email address" title="Copy aniketsaha81@gmail.com" class="contact-icon-btn machined-sheen inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-paper/85 hover:border-vermilion dark:bg-charcoal/85 dark:hover:border-vermilionDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark active:scale-95">
                         <svg class="w-5 h-5 text-vermilion dark:text-vermilionDark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                     </button>
 
-                    <a href="https://www.linkedin.com/in/aniketsaha07/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn / aniketsaha07" class="contact-icon-btn inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-paper/85 hover:border-vermilion dark:bg-charcoal/85 dark:hover:border-vermilionDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark active:scale-95">
+                    <a href="https://www.linkedin.com/in/aniketsaha07/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn / aniketsaha07" class="contact-icon-btn machined-sheen inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-paper/85 hover:border-vermilion dark:bg-charcoal/85 dark:hover:border-vermilionDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark active:scale-95">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
                     </a>
 
-                    <a href="https://github.com/Nemesisatwork" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub / @Nemesisatwork" class="contact-icon-btn inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-paper/85 hover:border-vermilion dark:bg-charcoal/85 dark:hover:border-vermilionDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark active:scale-95">
+                    <a href="https://github.com/Nemesisatwork" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub / @Nemesisatwork" class="contact-icon-btn machined-sheen inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-paper/85 hover:border-vermilion dark:bg-charcoal/85 dark:hover:border-vermilionDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark active:scale-95">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
                     </a>
                 </div>
@@ -1130,6 +1210,7 @@
                     const isNowOff = document.documentElement.classList.toggle('motion-off');
                     try { localStorage.setItem('portfolio-motion', isNowOff ? 'off' : 'on'); } catch (e) {}
                     syncMotionUI();
+                    if (typeof syncWaterfallScroll === 'function') syncWaterfallScroll();
                     showToast(isNowOff ? 'Background motion paused' : 'Background motion enabled');
                 });
             }
@@ -1809,7 +1890,7 @@
 
             list.forEach(repo => {
                 const card = document.createElement('article');
-                card.className = 'instrument-card tilt-card rounded-2xl p-6 flex flex-col justify-between';
+                card.className = 'instrument-card tilt-card machined-sheen rounded-2xl p-6 flex flex-col justify-between';
                 const tagsHtml = (repo.tags || []).slice(0, 3).map(t =>
                     `<span class="px-2 py-0.5 rounded font-mono text-[10px] bg-paper/80 dark:bg-charcoal/80 text-graphite dark:text-stoneMuted border border-stoneLine dark:border-hairlineDark">${escapeHtml(t)}</span>`
                 ).join('');
@@ -1837,6 +1918,7 @@
                 grid.appendChild(card);
             });
             attachTiltHandlers(grid);
+            attachMachinedSheen(grid);
         }
 
         // ---------------------------------------------------------
@@ -2019,7 +2101,165 @@
         }
 
         // ---------------------------------------------------------
-        // 10. BOOTSTRAP
+        // 10. SCROLL-SCRUBBED WATERFALL, PROGRESS BAR & SECTION COUNTER
+        // ---------------------------------------------------------
+        let syncWaterfallScroll = () => {};
+
+        function initScrollPolish() {
+            const progressBar = document.getElementById('scroll-progress-bar');
+            const counterEl = document.getElementById('nav-section-counter');
+            const sections = Array.from(document.querySelectorAll('section[data-section-num]'));
+            const headlines = Array.from(document.querySelectorAll('.waterfall-headline')).map(el => ({
+                el,
+                left: el.querySelector('.wf-left'),
+                right: el.querySelector('.wf-right')
+            })).filter(h => h.left && h.right);
+
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let ticking = false;
+
+            function updateOnFrame() {
+                ticking = false;
+                const scrollY = window.scrollY || window.pageYOffset;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+
+                // 1. Precision 2px Scroll-Progress Hairline
+                if (progressBar) {
+                    progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+                }
+
+                // 2. Live Section Counter (01 / 07 through 07 / 07)
+                if (counterEl && sections.length) {
+                    const probeY = scrollY + window.innerHeight * 0.35;
+                    let activeNum = sections[0].dataset.sectionNum;
+                    for (let i = 0; i < sections.length; i++) {
+                        if (sections[i].offsetTop <= probeY) {
+                            activeNum = sections[i].dataset.sectionNum;
+                        }
+                    }
+                    if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+                        activeNum = sections[sections.length - 1].dataset.sectionNum;
+                    }
+                    counterEl.textContent = `${activeNum} / 07`;
+                }
+
+                // 3. Scroll-Scrubbed Converging Waterfall Headlines
+                const motionDisabled = document.documentElement.classList.contains('motion-off') || reducedMotionQuery.matches;
+                const maxShift = window.innerWidth < 640 ? 20 : 56;
+                const vh = window.innerHeight;
+
+                headlines.forEach(({ el, left, right }) => {
+                    if (motionDisabled) {
+                        left.style.transform = 'translate3d(0, 0, 0)';
+                        right.style.transform = 'translate3d(0, 0, 0)';
+                        return;
+                    }
+                    const rect = el.getBoundingClientRect();
+                    // Converge smoothly from viewport bottom (0.96*vh) to center-lock (0.62*vh)
+                    const startY = vh * 0.96;
+                    const lockY = vh * 0.62;
+                    const raw = (startY - rect.top) / (startY - lockY);
+                    const clamped = Math.min(1, Math.max(0, raw));
+                    const eased = 1 - Math.pow(1 - clamped, 3);
+                    const shift = (1 - eased) * maxShift;
+
+                    left.style.transform = `translate3d(${(-shift).toFixed(2)}px, 0, 0)`;
+                    right.style.transform = `translate3d(${shift.toFixed(2)}px, 0, 0)`;
+                });
+            }
+
+            function requestUpdate() {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(updateOnFrame);
+                }
+            }
+
+            syncWaterfallScroll = requestUpdate;
+            window.addEventListener('scroll', requestUpdate, { passive: true });
+            window.addEventListener('resize', requestUpdate, { passive: true });
+            requestUpdate();
+        }
+
+        // ---------------------------------------------------------
+        // 11. MONOSPACE TELEMETRY DECODE ON SECTION EYEBROWS
+        // ---------------------------------------------------------
+        function initTelemetryDecode() {
+            const targets = document.querySelectorAll('[data-decode]');
+            if (!targets.length || !('IntersectionObserver' in window)) return;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const glyphs = '0123456789ABCDEF/_-';
+
+            function decodeElement(el) {
+                if (el.dataset.decoded) return;
+                el.dataset.decoded = 'true';
+                if (reduced || document.documentElement.classList.contains('motion-off')) return;
+
+                const finalText = el.textContent;
+                const rect = el.getBoundingClientRect();
+                el.style.minWidth = `${Math.ceil(rect.width)}px`;
+
+                const duration = 260;
+                const start = performance.now();
+
+                function step(now) {
+                    const p = Math.min(1, (now - start) / duration);
+                    const settled = Math.floor(p * finalText.length);
+                    let out = '';
+                    for (let i = 0; i < finalText.length; i++) {
+                        const ch = finalText[i];
+                        if (i < settled || ch === ' ') {
+                            out += ch;
+                        } else {
+                            out += glyphs[(Math.floor(now / 28) + i * 7) % glyphs.length];
+                        }
+                    }
+                    el.textContent = out;
+                    if (p < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        el.textContent = finalText;
+                        el.style.minWidth = '';
+                    }
+                }
+                requestAnimationFrame(step);
+            }
+
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        decodeElement(entry.target);
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.25 });
+
+            targets.forEach(el => io.observe(el));
+        }
+
+        // ---------------------------------------------------------
+        // 12. SUBTLE MACHINED-SURFACE SHEEN (DESKTOP POINTER ONLY)
+        // ---------------------------------------------------------
+        function attachMachinedSheen(root = document) {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            root.querySelectorAll('.machined-sheen').forEach(el => {
+                if (el.dataset.sheenBound) return;
+                el.dataset.sheenBound = 'true';
+                el.addEventListener('pointermove', e => {
+                    const rect = el.getBoundingClientRect();
+                    el.style.setProperty('--sheen-x', `${e.clientX - rect.left}px`);
+                    el.style.setProperty('--sheen-y', `${e.clientY - rect.top}px`);
+                    el.classList.add('is-sheen-active');
+                });
+                el.addEventListener('pointerleave', () => {
+                    el.classList.remove('is-sheen-active');
+                });
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 13. BOOTSTRAP
         // ---------------------------------------------------------
         window.addEventListener('DOMContentLoaded', () => {
             initAmbientBackground();
@@ -2030,6 +2270,9 @@
             initSlidingTabs();
             initArsenalMatrix();
             attachTiltHandlers(document);
+            attachMachinedSheen(document);
+            initScrollPolish();
+            initTelemetryDecode();
             renderProjects('all');
             syncGitHubRepos();
         });
