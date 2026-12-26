@@ -4,7 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Aniket Saha — Detection Engineering &amp; Threat Hunting</title>
-    <meta name="description" content="Portfolio of Aniket Saha — Security Analyst specializing in Detection Engineering, Threat Hunting (KQL, SPL, CQL), and SOAR Automation.">
+    <meta name="description" content="Aniket Saha is a Detection Engineer and Tier 2 SOC Analyst working in threat hunting (KQL, SPL, CQL), detection engineering and security automation.">
+
+    <link rel="canonical" href="https://nemesisatwork.github.io/Portfolio/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23151412'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23F2613F'/%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nemesisatwork.github.io/Portfolio/">
+    <meta property="og:title" content="Aniket Saha — Detection Engineering &amp; Threat Hunting">
+    <meta property="og:description" content="Detection Engineer and Tier 2 SOC Analyst. Threat hunting in KQL, SPL and CQL, detection engineering and security automation.">
+    <meta property="og:image" content="https://nemesisatwork.github.io/Portfolio/assets/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Editorial & Precision Instrument Typography: Plus Jakarta Sans, Instrument Serif, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,58 +29,28 @@
                 if (localStorage.getItem('portfolio-theme') === 'dark') {
                     document.documentElement.classList.add('dark');
                 }
-                if (localStorage.getItem('portfolio-motion') === 'off') {
+                // no choice saved yet: follow the visitor's reduced-motion setting
+                const motion = localStorage.getItem('portfolio-motion');
+                if (motion === 'off' || (!motion && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
                     document.documentElement.classList.add('motion-off');
                 }
             } catch (e) {}
         })();
     </script>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-                    },
-                    colors: {
-                        paper: '#F4F1EA',
-                        ivory: '#FAF8F3',
-                        stoneLine: '#DDD7CA',
-                        ink: '#151412',
-                        graphite: '#5C5850',
-                        vermilion: '#D94426',
-                        terracotta: '#B86B35',
-                        charcoal: '#121110',
-                        carbon: '#1A1816',
-                        hairlineDark: '#2C2925',
-                        inkDark: '#F5F2EB',
-                        stoneMuted: '#9E988E',
-                        vermilionDark: '#F05332',
-                    }
-                }
-            }
-        };
-    </script>
-
     <!-- Swiss Editorial & Precision Instrument Styles -->
     <style>
         :root {
             color-scheme: light;
-            --accent: #D94426;
-            --accent-soft: rgba(217, 68, 38, 0.11);
+            --accent: #B8341A;
+            --accent-soft: rgba(184, 52, 26, 0.11);
             --grid-dot: rgba(21, 20, 18, 0.085);
             --video-target-opacity: 0.72;
         }
         html.dark {
             color-scheme: dark;
-            --accent: #F05332;
-            --accent-soft: rgba(240, 83, 50, 0.15);
+            --accent: #F2613F;
+            --accent-soft: rgba(242, 97, 63, 0.15);
             --grid-dot: rgba(245, 242, 235, 0.08);
             --video-target-opacity: 0.58;
         }
@@ -133,6 +114,11 @@
             opacity: 0 !important;
         }
 
+        /* The moving lines stay quiet behind the text column and keep their strength at the edges */
+        #ambient-bg-container {
+            -webkit-mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.36) max(0px, calc(50% - 35rem)) min(100%, calc(50% + 35rem)), #000);
+            mask-image: linear-gradient(90deg, #000, rgba(0, 0, 0, 0.36) max(0px, calc(50% - 35rem)) min(100%, calc(50% + 35rem)), #000);
+        }
         html.motion-off #ambient-bg-container {
             opacity: 0 !important;
         }
@@ -178,10 +164,10 @@
 
         @media (hover: hover) and (pointer: fine) {
             .instrument-card:hover {
-                border-color: rgba(217, 68, 38, 0.46);
+                border-color: rgba(184, 52, 26, 0.46);
             }
             html.dark .instrument-card:hover {
-                border-color: rgba(240, 83, 50, 0.50);
+                border-color: rgba(242, 97, 63, 0.50);
             }
             .instrument-card.is-tilting::before {
                 opacity: 1;
@@ -242,8 +228,8 @@
             z-index: 0;
         }
         html.dark .tab-pill {
-            background: #F05332;
-            box-shadow: 0 4px 14px -2px rgba(240, 83, 50, 0.38);
+            background: #F2613F;
+            box-shadow: 0 4px 14px -2px rgba(242, 97, 63, 0.38);
         }
 
         .tab-btn {
@@ -260,13 +246,13 @@
             top: 0;
             width: 3px;
             border-radius: 9999px;
-            background: #D94426;
+            background: #B8341A;
             transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
                         height 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
             pointer-events: none;
         }
         html.dark .rail-indicator {
-            background: #F05332;
+            background: #F2613F;
         }
 
         /* Open Architectural Hairline Spec Module */
@@ -289,13 +275,13 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: #D94426;
+            background: #B8341A;
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
         }
         html.dark .spec-module::after {
-            background: #F05332;
+            background: #F2613F;
         }
         @media (hover: hover) and (pointer: fine) {
             .spec-module:hover {
@@ -333,20 +319,17 @@
             right: 0;
             bottom: 0;
             height: 2px;
-            background: #D94426;
+            background: #B8341A;
             transform: scaleX(0);
             transform-origin: left center;
             pointer-events: none;
             will-change: transform;
         }
         html.dark #scroll-progress-bar {
-            background: #F05332;
+            background: #F2613F;
         }
 
         /* Scroll-Scrubbed Converging Waterfall Headlines (Zero Opacity Traps) */
-        .waterfall-headline {
-            overflow-x: clip;
-        }
         .wf-left,
         .wf-right {
             display: inline-block;
@@ -355,12 +338,6 @@
         html.motion-off .wf-left,
         html.motion-off .wf-right {
             transform: translate3d(0, 0, 0) !important;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .wf-left,
-            .wf-right {
-                transform: translate3d(0, 0, 0) !important;
-            }
         }
 
         /* Subtle Machined-Surface Sheen (Desktop Pointer Only) */
@@ -410,9 +387,43 @@
             padding-top: max(1.25rem, env(safe-area-inset-top));
             padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
         }
+
+        /* Sections stop below the fixed header; the last skill card fills its row */
+        section[id]:not(#hero) { scroll-margin-top: 3rem; }
+        @media (min-width: 640px) and (max-width: 1023px) {
+            .spec-grid > :last-child:nth-child(odd) { grid-column: span 2; }
+        }
+        @media (min-width: 1024px) {
+            #arsenal-spec-grid > :last-child:nth-child(odd) { grid-column: span 2; }
+            .spec-grid-3 > :last-child:nth-child(3n + 1) { grid-column: span 3; }
+            .spec-grid-3 > :last-child:nth-child(3n + 2) { grid-column: span 2; }
+        }
+
+        /* Query colours: comment, table, command, operator */
+        #engine pre { font-variant-ligatures: none; }
+        .q-c { color: #5C5850; }
+        .q-t { color: var(--accent); font-weight: 600; }
+        .q-k { color: #925022; font-weight: 600; }
+        .q-o { color: #925022; }
+        html.dark .q-c { color: #9E988E; }
+        html.dark .q-k, html.dark .q-o { color: #CB8049; }
+
+        html.motion-off { scroll-behavior: auto; }
+        html.motion-off *, html.motion-off *::before, html.motion-off *::after { animation: none !important; transition: none !important; }
+        dialog::backdrop { background: transparent; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .tab-btn:focus-visible, .hero-engine-btn:focus-visible { outline-offset: -3px; border-radius: 9999px; }
+        .tab-btn[aria-selected="true"]:focus-visible, .hero-engine-btn[aria-pressed="true"]:focus-visible { outline-color: currentColor; }
+        .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 100; padding: .75rem 1.25rem; border-radius: 9999px; background: #151412; color: #FAF8F3; font-weight: 600; }
+        .skip-link:focus { top: 1rem; }
     </style>
+
+    <!-- Tailwind classes used on this page, compiled (settings: tailwind.config.js). A class that is new to the page needs a recompile. -->
+    <link rel="stylesheet" href="assets/tailwind.css">
 </head>
 <body class="bg-paper text-ink dark:bg-charcoal dark:text-inkDark font-sans antialiased selection:bg-vermilion/20 selection:text-vermilion dark:selection:bg-vermilionDark/30 dark:selection:text-vermilionDark transition-colors duration-300 blueprint-bg">
+
+    <a href="#main" class="skip-link">Skip to content</a>
 
     <!-- ==================== FULL-VIEWPORT FIXED AMBIENT BACKGROUND ==================== -->
     <div id="ambient-bg-container" aria-hidden="true">
@@ -422,12 +433,11 @@
         <video
             id="ambient-bg-video"
             src="assets/hero-bg.mp4"
-            autoplay
             muted
             loop
             playsinline
             webkit-playsinline
-            preload="metadata"
+            preload="none"
         ></video>
     </div>
 
@@ -442,7 +452,7 @@
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-xs font-medium text-graphite dark:text-stoneMuted" aria-label="Primary Navigation">
+                <nav class="hidden lg:flex items-center gap-5 lg:gap-6 text-xs font-medium text-graphite dark:text-stoneMuted" aria-label="Primary Navigation">
                     <a href="#engine" class="hover:text-ink dark:hover:text-inkDark transition-colors">Engine</a>
                     <a href="#experience" class="hover:text-ink dark:hover:text-inkDark transition-colors">Experience</a>
                     <a href="#arsenal" class="hover:text-ink dark:hover:text-inkDark transition-colors">Arsenal</a>
@@ -453,22 +463,22 @@
                 <!-- Controls (44x44px+ Mobile Touch Targets) -->
                 <div class="flex items-center gap-1.5 sm:gap-2">
                     <!-- Live Monospace Section Counter (Desktop & Tablet) -->
-                    <span id="nav-section-counter" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold tracking-wider text-graphite dark:text-stoneMuted bg-paper/75 dark:bg-charcoal/75 border border-stoneLine/80 dark:border-hairlineDark/80 tabular-nums" aria-label="Current section">01 / 07</span>
+                    <span id="nav-section-counter" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full whitespace-nowrap font-mono text-[10px] font-semibold tracking-wider text-graphite dark:text-stoneMuted bg-paper/75 dark:bg-charcoal/75 border border-stoneLine/80 dark:border-hairlineDark/80 tabular-nums" aria-hidden="true">01 / 07</span>
 
                     <!-- Motion / Static Toggle Pill -->
-                    <button id="motion-toggle" type="button" aria-label="Toggle background motion" title="Toggle Motion / Static" class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[36px] sm:px-3 rounded-full bg-paper/80 hover:bg-stoneLine/60 dark:bg-charcoal/80 dark:hover:bg-hairlineDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark transition-colors text-[10px] font-mono font-semibold active:scale-95">
+                    <button id="motion-toggle" type="button" aria-label="Motion" title="Motion on / off" class="inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[36px] sm:px-3 rounded-full bg-paper/80 hover:bg-stoneLine/60 dark:bg-charcoal/80 dark:hover:bg-hairlineDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark transition-colors text-[10px] font-mono font-semibold active:scale-95">
                         <span id="motion-dot" class="w-2 h-2 sm:w-1.5 sm:h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
                         <span id="motion-label" class="hidden sm:inline">Motion</span>
                     </button>
 
                     <!-- Paper / Obsidian Theme Toggle -->
-                    <button id="theme-toggle" type="button" aria-label="Toggle theme" title="Switch Paper / Obsidian theme" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-full bg-paper/80 hover:bg-stoneLine/60 dark:bg-charcoal/80 dark:hover:bg-hairlineDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark transition-colors active:scale-95">
+                    <button id="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] rounded-full bg-paper/80 hover:bg-stoneLine/60 dark:bg-charcoal/80 dark:hover:bg-hairlineDark text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark transition-colors active:scale-95">
                         <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                         <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                     </button>
 
                     <!-- Mobile Drawer Trigger -->
-                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper/80 dark:bg-charcoal/80 text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark active:scale-95">
+                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-paper/80 dark:bg-charcoal/80 text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark active:scale-95">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
                     </button>
                 </div>
@@ -480,7 +490,7 @@
     </header>
 
     <!-- ==================== FULL-SCREEN FROSTED MOBILE DRAWER ==================== -->
-    <div id="mobile-menu" class="fixed inset-0 z-[60] hidden md:hidden bg-paper/95 dark:bg-charcoal/95 backdrop-blur-xl flex-col justify-between px-5 safe-drawer overflow-y-auto" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <dialog id="mobile-menu" class="fixed inset-0 m-0 w-full h-full max-w-none max-h-none border-0 open:flex bg-paper/95 dark:bg-charcoal/95 text-ink dark:text-inkDark backdrop-blur-xl flex-col justify-between px-5 safe-drawer overflow-y-auto" aria-label="Menu">
         <div>
             <div class="flex items-center justify-between pb-4 border-b border-stoneLine dark:border-hairlineDark">
                 <div class="flex items-center gap-2.5">
@@ -517,7 +527,7 @@
         </div>
 
         <div class="mt-8 pt-5 border-t border-stoneLine dark:border-hairlineDark space-y-3">
-            <button type="button" onclick="copyEmail()" class="w-full min-h-[52px] px-4 rounded-2xl text-xs font-mono font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-white active:scale-[0.99] transition-transform">
+            <button type="button" onclick="document.getElementById('mobile-menu').close(); copyEmail()" class="w-full min-h-[52px] px-4 rounded-2xl text-xs font-mono font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-charcoal active:scale-[0.99] transition-transform">
                 Copy aniketsaha81@gmail.com
             </button>
             <div class="grid grid-cols-2 gap-2.5">
@@ -529,10 +539,10 @@
                 </a>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- ==================== MAIN CONTENT (ZERO OPACITY:0 TRAPS) ==================== -->
-    <main class="relative z-10">
+    <main id="main" tabindex="-1" class="relative z-10 outline-none">
 
         <!-- ==================== 01 / INTRODUCTION (HERO + LIVE SIGNAL ISOLATOR) ==================== -->
         <section id="hero" data-section-num="01" class="pt-24 pb-10 md:pt-28 md:pb-14 border-b border-stoneLine/75 dark:border-hairlineDark/80">
@@ -558,7 +568,7 @@
                         </p>
 
                         <div class="flex flex-wrap items-center gap-3 pt-1">
-                            <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-ink hover:bg-vermilion dark:bg-inkDark dark:hover:bg-vermilionDark text-ivory dark:text-charcoal dark:hover:text-white font-semibold text-sm transition-colors active:scale-95">
+                            <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full bg-ink hover:bg-vermilion dark:bg-inkDark dark:hover:bg-vermilionDark text-ivory dark:text-charcoal font-semibold text-sm transition-colors active:scale-95">
                                 <span>Explore Open Source</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                             </a>
@@ -576,22 +586,22 @@
 
                                 <!-- Interactive KQL / SPL / CQL Switcher -->
                                 <div class="inline-flex items-center p-0.5 rounded-full bg-paper/90 dark:bg-charcoal/90 border border-stoneLine dark:border-hairlineDark" role="group" aria-label="Signal Isolator Engine">
-                                    <button type="button" data-hero-engine="kql" class="hero-engine-btn min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-white transition-colors">KQL</button>
-                                    <button type="button" data-hero-engine="spl" class="hero-engine-btn min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-colors">SPL</button>
-                                    <button type="button" data-hero-engine="cql" class="hero-engine-btn min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-colors">CQL</button>
+                                    <button type="button" data-hero-engine="kql" class="hero-engine-btn min-h-[44px] sm:min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-charcoal transition-colors">KQL</button>
+                                    <button type="button" data-hero-engine="spl" class="hero-engine-btn min-h-[44px] sm:min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-colors">SPL</button>
+                                    <button type="button" data-hero-engine="cql" class="hero-engine-btn min-h-[44px] sm:min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-colors">CQL</button>
                                 </div>
                             </div>
 
                             <div class="relative rounded-2xl overflow-hidden bg-paper/80 dark:bg-charcoal/85 border border-stoneLine dark:border-hairlineDark h-[220px] sm:h-[260px]">
                                 <canvas id="signal-isolator-canvas" class="w-full h-full block"></canvas>
-                                <div class="pointer-events-none absolute top-2.5 left-3 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-graphite/85 dark:text-stoneMuted/85">Raw Telemetry</div>
+                                <div class="pointer-events-none absolute top-2.5 left-3 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-graphite dark:text-stoneMuted">Raw Telemetry</div>
                                 <div class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-ivory/90 dark:bg-carbon/90 border border-stoneLine dark:border-hairlineDark text-ink dark:text-inkDark whitespace-nowrap">Detection Gate</div>
                                 <div class="pointer-events-none absolute top-2.5 right-3 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-vermilion dark:text-vermilionDark font-semibold">Isolated Signal</div>
                             </div>
 
                             <div class="mt-3 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-graphite dark:text-stoneMuted">
                                 <span id="hero-engine-caption">Sentinel / Defender XDR &bull; Behavioral Gate</span>
-                                <span class="text-vermilion dark:text-vermilionDark font-semibold">LIVE</span>
+                                <span class="text-vermilion dark:text-vermilionDark font-semibold">DEMO</span>
                             </div>
                         </div>
                     </div>
@@ -613,7 +623,7 @@
                 </div>
 
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">01 / Response</span>
                         <div class="mt-3">
                             <div class="font-mono text-[clamp(1.4rem,4.2vw,2rem)] font-bold text-ink dark:text-inkDark">
@@ -624,18 +634,18 @@
                         </div>
                     </div>
 
-                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">02 / Tuning</span>
                         <div class="mt-3">
                             <div class="font-mono text-[clamp(1.4rem,4.2vw,2rem)] font-bold text-vermilion dark:text-vermilionDark">
                                 <span class="metric-counter" data-target="35" data-suffix="%">35%</span>
                             </div>
                             <p class="text-xs font-semibold text-ink dark:text-inkDark mt-1">False-Positive Reduction</p>
-                            <p class="text-[11px] text-graphite dark:text-stoneMuted mt-0.5 leading-snug">Fine-tuned SIEM correlation rules, threat-intel IOCs/TTPs &amp; VBA-driven analysis</p>
+                            <p class="text-[11px] text-graphite dark:text-stoneMuted mt-0.5 leading-snug">Fine-tuned SIEM correlation rules, integrated threat-intel IOCs/TTPs &amp; backtracked historical events</p>
                         </div>
                     </div>
 
-                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">03 / Precision</span>
                         <div class="mt-3">
                             <div class="font-mono text-[clamp(1.4rem,4.2vw,2rem)] font-bold text-ink dark:text-inkDark">
@@ -646,14 +656,14 @@
                         </div>
                     </div>
 
-                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div class="instrument-card tilt-card machined-sheen rounded-2xl p-4 sm:p-5 flex flex-col">
                         <span class="font-mono text-[10px] uppercase tracking-widest text-graphite dark:text-stoneMuted">04 / Automation</span>
                         <div class="mt-3">
-                            <div class="font-mono text-[clamp(1.3rem,3.8vw,1.85rem)] font-bold text-terracotta leading-tight">
-                                ~<span class="metric-counter" data-target="20">20</span> hrs/qtr
+                            <div class="font-mono text-[clamp(1.4rem,4.2vw,2rem)] font-bold text-terracotta dark:text-terracottaDark">
+                                <span class="metric-counter" data-target="40" data-suffix=" hrs">40 hrs</span>
                             </div>
-                            <p class="text-xs font-semibold text-ink dark:text-inkDark mt-1">Reporting Automated</p>
-                            <p class="text-[11px] text-graphite dark:text-stoneMuted mt-0.5 leading-snug">Power BI ingestion pipeline plus ~4 hrs/mo saved via custom VBA metrics pack macros</p>
+                            <p class="text-xs font-semibold text-ink dark:text-inkDark mt-1">Saved Every Quarter</p>
+                            <p class="text-[11px] text-graphite dark:text-stoneMuted mt-0.5 leading-snug">SOC reporting automated with quarterly Power BI reports</p>
                         </div>
                     </div>
                 </div>
@@ -674,9 +684,9 @@
 
                     <div class="tab-track self-start md:self-auto" data-tab-group="engine-tabs" role="tablist" aria-label="Detection Engine Language">
                         <div class="tab-pill"></div>
-                        <button type="button" role="tab" aria-selected="true" data-tab-target="kql" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-ivory dark:text-white">KQL</button>
-                        <button type="button" role="tab" aria-selected="false" data-tab-target="spl" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">SPL</button>
-                        <button type="button" role="tab" aria-selected="false" data-tab-target="cql" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">CQL</button>
+                        <button type="button" role="tab" aria-selected="true" id="engine-tab-kql" aria-controls="engine-panel-kql" data-tab-target="kql" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-ivory dark:text-charcoal">KQL</button>
+                        <button type="button" role="tab" aria-selected="false" id="engine-tab-spl" aria-controls="engine-panel-spl" data-tab-target="spl" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">SPL</button>
+                        <button type="button" role="tab" aria-selected="false" id="engine-tab-cql" aria-controls="engine-panel-cql" data-tab-target="cql" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">CQL</button>
                     </div>
                 </div>
 
@@ -687,62 +697,147 @@
                         <div class="flex flex-wrap items-center gap-2.5">
                             <span class="w-2 h-2 rounded-full bg-vermilion dark:bg-vermilionDark animate-pulse"></span>
                             <span id="engine-platform-label" class="font-mono text-xs font-semibold text-ink dark:text-inkDark">Microsoft Sentinel / Defender XDR</span>
-                            <span id="engine-mitre-badge" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-vermilion/10 text-vermilion dark:bg-vermilionDark/15 dark:text-vermilionDark font-semibold">T1059 &rarr; T1078 &rarr; T1021</span>
+                            <span id="engine-mitre-badge" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-vermilion/10 text-vermilion dark:bg-vermilionDark/15 dark:text-vermilionDark font-semibold">T1059.001, T1027</span>
                         </div>
 
                         <div class="flex items-center gap-2 w-full sm:w-auto">
                             <button type="button" onclick="copyActiveQuery()" class="flex-1 sm:flex-initial inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full bg-ivory/85 hover:bg-ivory dark:bg-carbon/85 dark:hover:bg-carbon text-ink dark:text-inkDark border border-stoneLine dark:border-hairlineDark font-mono text-xs font-semibold transition-colors active:scale-95">
                                 Copy Query
                             </button>
-                            <button id="simulate-hunt-btn" type="button" onclick="triggerKillChainHunt()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-vermilion hover:bg-ink dark:bg-vermilionDark dark:hover:bg-inkDark text-white dark:hover:text-charcoal font-mono text-xs font-semibold transition-colors active:scale-95 shrink-0">
+                            <button id="simulate-hunt-btn" type="button" onclick="triggerKillChainHunt()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-vermilion hover:bg-ink dark:bg-vermilionDark dark:hover:bg-inkDark text-white dark:text-charcoal font-mono text-xs font-semibold transition-colors active:scale-95 shrink-0">
                                 <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
-                                <span>Simulate Live Hunt</span>
+                                <span>Simulate Hunt</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Live Luminosity / Digital Telemetry Readout Strip -->
-                    <div class="px-4 sm:px-6 py-3 border-b border-stoneLine dark:border-hairlineDark bg-paper/60 dark:bg-charcoal/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px]">
-                        <div class="flex items-center gap-2 text-graphite dark:text-stoneMuted">
-                            <span class="w-1.5 h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
-                            <span id="luminosity-source">PROCEDURAL TELEMETRY STREAM</span>
-                        </div>
-                        <div class="flex items-center gap-3 overflow-hidden">
-                            <div id="luminosity-bars" class="flex items-end gap-[3px] h-4" aria-hidden="true"></div>
-                            <span id="luminosity-readout" class="text-ink dark:text-inkDark font-semibold whitespace-nowrap">LUM: 0.00 | SNR: 99.4%</span>
-                        </div>
+                    <!-- Which published hunt is shown -->
+                    <div class="px-4 sm:px-6 py-1.5 border-b border-stoneLine dark:border-hairlineDark bg-paper/60 dark:bg-charcoal/70 flex flex-wrap items-center justify-between gap-x-4 font-mono text-[11px] sm:text-xs">
+                        <span class="py-1.5 text-graphite dark:text-stoneMuted"><strong id="engine-hunt-id" class="text-ink dark:text-inkDark font-semibold">TH-KQL-0001</strong> <span id="engine-hunt-title">LOLBin &amp; Encoded PowerShell Execution</span></span>
+                        <a id="engine-hunt-link" href="https://github.com/Nemesisatwork/threat-hunting/blob/main/kql/execution/lotl-lolbin-encoded-powershell.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-[44px] sm:min-h-[32px] font-semibold text-vermilion dark:text-vermilionDark underline-offset-4 hover:underline">Read the full hunt &rarr;</a>
                     </div>
 
                     <!-- Query Code Display -->
-                    <div class="p-4 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto code-scroll bg-ivory/75 dark:bg-[#151412]/80">
-                        <pre data-panel-group="engine-tabs" data-panel="kql" class="text-ink dark:text-inkDark"><code><span class="text-graphite dark:text-stoneMuted">// KQL — Multi-Stage Kill Chain: LOLBin Execution (T1059) -> Valid Account Pivot (T1078) -> Lateral Movement (T1021)</span>
-<span class="text-vermilion dark:text-vermilionDark font-semibold">DeviceProcessEvents</span>
-| <span class="text-terracotta font-semibold">where</span> Timestamp &gt; ago(24h)
-| <span class="text-terracotta font-semibold">where</span> InitiatingProcessFileName <span class="text-terracotta">in~</span> ("explorer.exe", "msedge.exe", "chrome.exe")
-| <span class="text-terracotta font-semibold">where</span> FileName <span class="text-terracotta">in~</span> ("mshta.exe", "powershell.exe", "rundll32.exe")
-| <span class="text-terracotta font-semibold">where</span> ProcessCommandLine <span class="text-terracotta">has_any</span> ("http", "-enc", "iex", "FromBase64String")
-| <span class="text-terracotta font-semibold">join kind=inner</span> (
-    <span class="text-vermilion dark:text-vermilionDark font-semibold">DeviceNetworkEvents</span> | <span class="text-terracotta font-semibold">where</span> RemotePort <span class="text-terracotta">in</span> (443, 3389, 5985)
-) <span class="text-terracotta">on</span> DeviceId, InitiatingProcessId
-| <span class="text-terracotta font-semibold">project</span> Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, RemoteIP, RemotePort</code></pre>
+                    <div class="p-4 sm:p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-auto max-h-[26rem] code-scroll bg-ivory/75 dark:bg-[#151412]/80" tabindex="0" role="region" aria-label="Hunt query, scrollable">
+                        <pre id="engine-panel-kql" role="tabpanel" aria-labelledby="engine-tab-kql" data-panel-group="engine-tabs" data-panel="kql" class="text-ink dark:text-inkDark"><code><span class="q-c">// Threat Hunt: LOLBin &amp; Encoded PowerShell Execution</span>
+<span class="q-c">// MITRE ATT&amp;CK: T1059.001 (PowerShell), T1027 (Obfuscated Files or Information)</span>
 
-                        <pre data-panel-group="engine-tabs" data-panel="spl" class="hidden text-ink dark:text-inkDark"><code><span class="text-graphite dark:text-stoneMuted">`comment("SPL — Kerberoasting &amp; Lateral Remote Service Correlation (T1059 -> T1078 -> T1021)")`</span>
-<span class="text-vermilion dark:text-vermilionDark font-semibold">index=wineventlog</span> (EventCode=4769 Ticket_Encryption_Type=0x17) OR (EventCode=4624 Logon_Type=3)
-  Account_Name!="*$"
-| <span class="text-terracotta font-semibold">stats</span> dc(Service_Name) <span class="text-terracotta">as</span> unique_spns dc(ComputerName) <span class="text-terracotta">as</span> lateral_hosts
-  earliest(_time) <span class="text-terracotta">as</span> first_seen latest(_time) <span class="text-terracotta">as</span> last_seen <span class="text-terracotta">by</span> Account_Name, Client_Address
-| <span class="text-terracotta font-semibold">where</span> unique_spns &gt;= 5 OR lateral_hosts &gt;= 4
-| <span class="text-terracotta font-semibold">eval</span> severity=<span class="text-vermilion dark:text-vermilionDark">if(unique_spns &gt;= 12, "CRITICAL", "HIGH")</span>
-| <span class="text-terracotta font-semibold">table</span> first_seen, Account_Name, Client_Address, unique_spns, lateral_hosts, severity</code></pre>
+<span class="q-c">// --- 1. TUNABLE PARAMETERS (Customize for your environment) ---</span>
+<span class="q-k">let</span> Lookback = 7d;
+<span class="q-k">let</span> TargetBinaries = dynamic(["powershell.exe", "pwsh.exe"]);
+<span class="q-k">let</span> SuspiciousParents = dynamic([
+    "winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe",
+    "mshta.exe", "wscript.exe", "cscript.exe", "cmd.exe",
+    "rundll32.exe", "regsvr32.exe", "wmiprvse.exe"
+]);
+<span class="q-k">let</span> DownloadKeywords = dynamic([
+    "downloadstring", "downloadfile", "invoke-webrequest",
+    "invoke-restmethod", "net.webclient", "frombase64string",
+    "iex(", "iex "
+]);
+<span class="q-k">let</span> AllowedDevices = dynamic([]);        <span class="q-c">// e.g., ["TEST-LAB-01"]</span>
+<span class="q-k">let</span> AllowedAccounts = dynamic([]);       <span class="q-c">// e.g., ["svc_automation"]</span>
+<span class="q-k">let</span> AllowedCommandSubstrings = dynamic([]); <span class="q-c">// e.g., ["C:\\ProgramData\\IT\\ApprovedScript.ps1"]</span>
 
-                        <pre data-panel-group="engine-tabs" data-panel="cql" class="hidden text-ink dark:text-inkDark"><code><span class="text-graphite dark:text-stoneMuted">// CQL (CrowdStrike Falcon) — Credential Access &amp; Lateral Remote Execution Lineage</span>
-<span class="text-vermilion dark:text-vermilionDark font-semibold">#event_simpleName=ProcessRollup2</span>
-| ParentBaseFileName=/^(wmiprvse|services|winword|excel)\.exe$/i
-| ImageFileName=/\\(cmd|powershell|procdump64|rundll32)\.exe$/i
-| CommandLine=/(lsass|sekurlsa|comsvcs\.dll|MiniDump|-enc|winrm)/i
-| <span class="text-terracotta font-semibold">groupBy</span>([ComputerName, UserName, ParentBaseFileName, ImageFileName],
-    function=([count(as=hits), collect([CommandLine])]))
-| <span class="text-terracotta font-semibold">sort</span>(hits, order=desc)</code></pre>
+<span class="q-c">// --- 2. BASE TELEMETRY &amp; ALLOWLIST FILTERING ---</span>
+<span class="q-t">DeviceProcessEvents</span>
+| <span class="q-k">where</span> Timestamp &gt;= ago(Lookback)
+| <span class="q-k">where</span> FileName <span class="q-o">in~</span> (TargetBinaries)
+| <span class="q-k">where</span> array_length(AllowedDevices) == 0 <span class="q-o">or</span> <span class="q-o">not</span>(DeviceName <span class="q-o">in~</span> (AllowedDevices))
+| <span class="q-k">where</span> array_length(AllowedAccounts) == 0 <span class="q-o">or</span> <span class="q-o">not</span>(AccountName <span class="q-o">in~</span> (AllowedAccounts))
+| <span class="q-k">where</span> array_length(AllowedCommandSubstrings) == 0 <span class="q-o">or</span> <span class="q-o">not</span>(ProcessCommandLine <span class="q-o">has_any</span> (AllowedCommandSubstrings))
+
+<span class="q-c">// --- 3. BEHAVIORAL INDICATORS ---</span>
+| <span class="q-k">extend</span>
+    CmdLower = tolower(ProcessCommandLine),
+    ParentLower = tolower(InitiatingProcessFileName)
+| <span class="q-k">extend</span>
+    HasEncodedFlag = CmdLower <span class="q-o">matches regex</span> @"(?i)(?:^|\s)[-/](?:e|ec|en|enc|enco|encod|encodedcommand)\s+[A-Za-z0-9+/=]{16,}",
+    HasHiddenWindow = CmdLower <span class="q-o">matches regex</span> @"(?i)(?:^|\s)[-/]w(?:indowstyle)?\s+hid(?:den)?\b",
+    HasDownloadCradle = CmdLower <span class="q-o">has_any</span> (DownloadKeywords),
+    HasSuspiciousParent = ParentLower <span class="q-o">in</span> (SuspiciousParents)
+| <span class="q-k">where</span> HasEncodedFlag
+    <span class="q-o">or</span> (HasHiddenWindow <span class="q-o">and</span> HasDownloadCradle)
+    <span class="q-o">or</span> (HasSuspiciousParent <span class="q-o">and</span> (HasDownloadCradle <span class="q-o">or</span> HasHiddenWindow))
+
+<span class="q-c">// --- 4. TRIAGE OUTPUT ---</span>
+| <span class="q-k">project</span>
+    Timestamp,
+    DeviceName,
+    AccountDomain,
+    AccountName,
+    InitiatingProcessFileName,
+    InitiatingProcessCommandLine,
+    FileName,
+    ProcessCommandLine,
+    HasEncodedFlag,
+    HasHiddenWindow,
+    HasDownloadCradle,
+    HasSuspiciousParent,
+    ProcessId,
+    SHA256
+| <span class="q-k">sort</span> <span class="q-o">by</span> Timestamp <span class="q-o">desc</span></code></pre>
+                        <pre id="engine-panel-spl" role="tabpanel" aria-labelledby="engine-tab-spl" data-panel-group="engine-tabs" data-panel="spl" class="hidden text-ink dark:text-inkDark"><code><span class="q-c">``` --- 1. TUNABLE SCOPE (Customize index; set the time range with the Splunk time picker or earliest=/latest=) --- ```</span>
+<span class="q-t">index=wineventlog</span> source="*WinEventLog:Security" <span class="q-t">EventCode=4769</span>
+    (Ticket_Encryption_Type=0x17 <span class="q-o">OR</span> TicketEncryptionType=0x17)
+
+<span class="q-c">``` --- 2. FIELD NORMALIZATION (Accepts classic and XML (renderXml=true) field names; Account_Name may be 'user@DOMAIN', machine accounts 'HOST$@DOMAIN') --- ```</span>
+| <span class="q-k">eval</span> enc=coalesce(Ticket_Encryption_Type, TicketEncryptionType)
+| <span class="q-k">eval</span> svc=coalesce(Service_Name, ServiceName)
+| <span class="q-k">eval</span> acct=lower(replace(coalesce(Account_Name, TargetUserName), "@.*$", ""))
+| <span class="q-k">eval</span> Client_IP=replace(coalesce(Client_Address, IpAddress), "^::ffff:", "")
+
+<span class="q-c">``` --- 3. EXCLUSIONS (RC4 only; drop krbtgt, machine-account services and accounts, loopback, allowlisted accounts; keep allowlist values lowercase) --- ```</span>
+| <span class="q-k">where</span> enc="0x17" <span class="q-o">AND</span> <span class="q-o">NOT</span> like(svc, "%$") <span class="q-o">AND</span> svc!="krbtgt"
+| <span class="q-k">where</span> <span class="q-o">NOT</span> like(acct, "%$")
+| <span class="q-k">where</span> Client_IP!="::1"
+| <span class="q-k">where</span> <span class="q-o">NOT</span> in(acct, "svc_vuln_scanner", "svc_legacy_example")
+
+<span class="q-c">``` --- 4. TIME BUCKETING &amp; AGGREGATION --- ```</span>
+| <span class="q-k">bin</span> _time span=10m
+| <span class="q-k">stats</span>
+    count <span class="q-o">AS</span> total_tgs_requests,
+    dc(svc) <span class="q-o">AS</span> unique_spn_count,
+    values(svc) <span class="q-o">AS</span> targeted_services
+    <span class="q-o">BY</span> _time, acct, Client_IP
+
+<span class="q-c">``` --- 5. TUNABLE THRESHOLDS (Distinct SPNs requested by one account from one IP in the window) --- ```</span>
+| <span class="q-k">eval</span> min_unique_spns=3
+| <span class="q-k">where</span> unique_spn_count &gt;= min_unique_spns
+
+<span class="q-c">``` --- 6. TRIAGE OUTPUT --- ```</span>
+| <span class="q-k">sort</span> - unique_spn_count, - total_tgs_requests
+| <span class="q-k">table</span> _time, acct, Client_IP, unique_spn_count, total_tgs_requests, targeted_services</code></pre>
+                        <pre id="engine-panel-cql" role="tabpanel" aria-labelledby="engine-tab-cql" data-panel-group="engine-tabs" data-panel="cql" class="hidden text-ink dark:text-inkDark"><code><span class="q-c">// Threat Hunt: LSASS Memory Dumping via LOLBins &amp; Tools (command-line based)</span>
+<span class="q-c">// MITRE ATT&amp;CK: T1003.001 (OS Credential Dumping: LSASS Memory)</span>
+<span class="q-c">// Scope: process-creation command lines only. Does NOT see handle/memory-access telemetry,</span>
+<span class="q-c">// so direct-syscall or in-memory dumpers that use no distinctive command line are not covered.</span>
+
+<span class="q-c">// --- 1. BASE TELEMETRY SCOPE ---</span>
+<span class="q-t">#event_simpleName=ProcessRollup2</span>
+| event_platform=Win
+
+<span class="q-c">// --- 2. TARGET BINARIES &amp; ENVIRONMENT EXCLUSIONS (Customize allowlists here) ---</span>
+| ImageFileName=/\\(rundll32|procdump(64)?|sqldumper|createdump|mimikatz|nanodump[^\\]*|pypykatz|powershell|pwsh)\.exe$/i
+| !in(field="UserName", values=["authorized_ir_admin"])
+
+<span class="q-c">// --- 3. MODULAR BEHAVIOR INDICATORS (first match wins) ---</span>
+| <span class="q-k">case</span> {
+    CommandLine=/comsvcs(\.dll)?.*(MiniDump|#0*24\b)/i | DumpMethod := "comsvcs.dll MiniDump (name or #24 ordinal)";
+    CommandLine=/lsass/i <span class="q-o">AND</span> CommandLine=/(\s-(ma|mp)\b|MiniDump|Out-Minidump|sekurlsa)/i | DumpMethod := "Explicit LSASS Dump Flag";
+    ImageFileName=/\\(mimikatz|nanodump[^\\]*|pypykatz)\.exe$/i | DumpMethod := "Known Credential Dumper Binary";
+    ImageFileName=/\\sqldumper\.exe$/i <span class="q-o">AND</span> CommandLine=/0x01100/i | DumpMethod := "SQLDumper Full Memory Dump";
+}
+| DumpMethod=*
+
+<span class="q-c">// --- 4. AGGREGATION &amp; TRIAGE OUTPUT ---</span>
+| <span class="q-k">groupBy</span>([ComputerName, UserName, DumpMethod], <span class="q-o">function</span>=[
+    count(<span class="q-o">as</span>=ExecCount),
+    min(@timestamp, <span class="q-o">as</span>=FirstSeen),
+    max(@timestamp, <span class="q-o">as</span>=LastSeen),
+    collect([ParentBaseFileName, ImageFileName, CommandLine, SHA256HashData])
+])
+| <span class="q-k">sort</span>(LastSeen, <span class="q-o">order</span>=desc)</code></pre>
                     </div>
 
                     <!-- Live Scan Summary Drawer -->
@@ -750,7 +845,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                             <div class="flex items-center gap-2">
                                 <span class="w-2 h-2 rounded-full bg-vermilion dark:bg-vermilionDark animate-pulse"></span>
-                                <span id="sim-status-text" class="text-ink dark:text-inkDark font-semibold">Sweeping kill-chain telemetry...</span>
+                                <span id="sim-status-text" class="text-ink dark:text-inkDark font-semibold">Running on sample data...</span>
                             </div>
                             <div class="text-graphite dark:text-stoneMuted">
                                 EVENTS SCANNED: <span id="sim-event-counter" class="text-ink dark:text-inkDark font-bold">0</span>
@@ -763,25 +858,25 @@
 
                         <div id="sim-results" class="hidden grid grid-cols-1 md:grid-cols-12 gap-4 pt-1">
                             <div class="md:col-span-4 p-4 rounded-2xl bg-ivory/85 dark:bg-carbon/85 border border-stoneLine dark:border-hairlineDark font-mono text-xs space-y-2">
-                                <div class="text-[10px] uppercase tracking-wider text-graphite dark:text-stoneMuted">Scan Summary</div>
+                                <div class="text-[10px] uppercase tracking-wider text-graphite dark:text-stoneMuted">Demo Summary</div>
                                 <div class="flex justify-between">
-                                    <span class="text-graphite dark:text-stoneMuted">Noise Suppressed:</span>
+                                    <span class="text-graphite dark:text-stoneMuted">Filtered out:</span>
                                     <span id="sim-suppressed" class="text-ink dark:text-inkDark font-semibold">14,818</span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-graphite dark:text-stoneMuted">True Detections:</span>
+                                    <span class="text-graphite dark:text-stoneMuted">Matches:</span>
                                     <span id="sim-hits" class="text-vermilion dark:text-vermilionDark font-bold">2</span>
                                 </div>
                                 <div class="flex justify-between">
-                                    <span class="text-graphite dark:text-stoneMuted">Kill Chain:</span>
-                                    <span class="text-terracotta font-semibold">T1059 &rarr; T1078 &rarr; T1021</span>
+                                    <span class="text-graphite dark:text-stoneMuted">Techniques:</span>
+                                    <span id="sim-techniques" class="text-terracotta dark:text-terracottaDark font-semibold text-right">T1059.001, T1027</span>
                                 </div>
                             </div>
 
                             <div class="md:col-span-8 p-4 rounded-2xl bg-ivory/85 dark:bg-carbon/85 border border-vermilion/40 dark:border-vermilionDark/45 font-mono text-xs space-y-2">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-[10px] uppercase tracking-wider text-vermilion dark:text-vermilionDark font-semibold">Verified Detection Pulse</span>
-                                    <span class="px-2 py-0.5 rounded bg-vermilion/10 text-vermilion dark:bg-vermilionDark/15 dark:text-vermilionDark text-[10px]">CONTAINED</span>
+                                    <span class="text-[10px] uppercase tracking-wider text-vermilion dark:text-vermilionDark font-semibold">Example Result</span>
+                                    <span class="px-2 py-0.5 rounded bg-vermilion/10 text-vermilion dark:bg-vermilionDark/15 dark:text-vermilionDark text-[10px]">SAMPLE DATA</span>
                                 </div>
                                 <div id="sim-result-body" class="text-ink dark:text-inkDark leading-relaxed"></div>
                             </div>
@@ -802,7 +897,7 @@
                             <span class="wf-right font-serif italic font-normal text-vermilion dark:text-vermilionDark">Financial Technologies</span>
                         </h2>
                     </div>
-                    <span class="font-mono text-xs text-graphite dark:text-stoneMuted">Jan 2023 &mdash; Present</span>
+                    <span class="font-mono text-xs text-graphite dark:text-stoneMuted whitespace-nowrap">Jan 2023 &mdash; Present</span>
                 </div>
 
                 <div class="instrument-card rounded-[24px] sm:rounded-[28px] p-5 sm:p-10">
@@ -814,9 +909,9 @@
                                     <span class="w-2 h-2 rounded-full bg-vermilion dark:bg-vermilionDark"></span>
                                     <span>Intern &rarr; Tier 1 &rarr; Tier 2 Progression</span>
                                 </div>
-                                <h3 class="text-2xl font-bold text-ink dark:text-inkDark">Security Analyst</h3>
+                                <h3 class="text-2xl font-bold text-ink dark:text-inkDark">Associate Security Analyst</h3>
                                 <p class="text-sm text-graphite dark:text-stoneMuted mt-3 leading-relaxed">
-                                    Converted from software engineering into 24x7 global SOC operations—advancing from frontline Tier 1 triage to Tier 2 detection engineering, escalated containment across Splunk, Defender XDR, and CrowdStrike Falcon, and automated reporting pipelines.
+                                    Converted from software engineering into 24x7 global SOC operations, advancing from frontline Tier 1 triage to Tier 2 investigation and containment across Splunk, Defender XDR, and CrowdStrike Falcon, plus SIEM tuning, automated reporting, and analyst mentoring.
                                 </p>
                             </div>
 
@@ -827,7 +922,7 @@
                                         <span class="font-mono text-vermilion dark:text-vermilionDark shrink-0">Mar 2024 – Present</span>
                                     </div>
                                     <p class="text-[11px] text-graphite dark:text-stoneMuted leading-relaxed">
-                                        Escalated investigation &amp; containment, SIEM rule tuning, custom Splunk dashboards, reporting automation, and SOP authoring.
+                                        Escalated investigation &amp; containment, SIEM rule tuning, custom Splunk dashboards, reporting automation, SOP authoring, and Tier 1 mentoring.
                                     </p>
                                 </div>
 
@@ -858,25 +953,25 @@
                             <div class="p-5 rounded-2xl bg-paper/75 dark:bg-charcoal/75 border border-stoneLine dark:border-hairlineDark">
                                 <div class="font-mono text-[11px] font-semibold text-vermilion dark:text-vermilionDark mb-2">01 // TIER 2 CONTAINMENT</div>
                                 <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">
-                                    Led Tier 2 investigation and containment of escalated security incidents across Splunk, Microsoft Defender XDR, and CrowdStrike Falcon (contributing to <strong class="text-ink dark:text-inkDark">1,000+ incidents remediated</strong> across SOC tenure) with near-zero analyst-side SLA breaches.
+                                    Led Tier 2 investigation and containment of escalated security incidents across Splunk (including AWS GuardDuty and CloudTrail alerts), Microsoft Defender XDR, and CrowdStrike Falcon (contributing to <strong class="text-ink dark:text-inkDark">1,000+ incidents remediated</strong> across SOC tenure) with near-zero analyst-side SLA breaches.
                                 </p>
                             </div>
                             <div class="p-5 rounded-2xl bg-paper/75 dark:bg-charcoal/75 border border-stoneLine dark:border-hairlineDark">
                                 <div class="font-mono text-[11px] font-semibold text-vermilion dark:text-vermilionDark mb-2">02 // SIEM TUNING &amp; INTEL</div>
                                 <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">
-                                    Reduced false-positive alerts by <strong class="text-ink dark:text-inkDark">35%</strong> by fine-tuning SIEM correlation rules, integrating threat-intel IOCs/TTPs, and applying VBA-driven analysis, freeing analyst capacity for genuine high-severity threats.
+                                    Reduced false-positive alerts by <strong class="text-ink dark:text-inkDark">35%</strong> by fine-tuning SIEM correlation rules, integrating threat-intel IOCs/TTPs, and backtracking historical events, freeing analyst capacity for genuine high-severity threats.
                                 </p>
                             </div>
                             <div class="p-5 rounded-2xl bg-paper/75 dark:bg-charcoal/75 border border-stoneLine dark:border-hairlineDark">
-                                <div class="font-mono text-[11px] font-semibold text-terracotta mb-2">03 // DASHBOARDS &amp; AUTOMATION</div>
+                                <div class="font-mono text-[11px] font-semibold text-terracotta dark:text-terracottaDark mb-2">03 // DASHBOARDS &amp; AUTOMATION</div>
                                 <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">
-                                    Cut incorrect or missing incident reports by <strong class="text-ink dark:text-inkDark">80%</strong> via custom Splunk SOC dashboards, and automated reporting with Power BI ingestion (<strong class="text-ink dark:text-inkDark">~20 hrs/qtr saved</strong>) and custom VBA macros for the monthly metrics pack (<strong class="text-ink dark:text-inkDark">~4 hrs/mo saved</strong>).
+                                    Cut incorrect or missing incident reports by <strong class="text-ink dark:text-inkDark">80%</strong> with custom Splunk SOC dashboards that standardized reporting fields and validated data at ingestion. Automated quarterly Power BI reports (<strong class="text-ink dark:text-inkDark">40 hrs/quarter saved</strong>) and monthly reports with VBA macros.
                                 </p>
                             </div>
                             <div class="p-5 rounded-2xl bg-paper/75 dark:bg-charcoal/75 border border-stoneLine dark:border-hairlineDark">
-                                <div class="font-mono text-[11px] font-semibold text-terracotta mb-2">04 // PLAYBOOKS &amp; SOPs</div>
+                                <div class="font-mono text-[11px] font-semibold text-terracotta dark:text-terracottaDark mb-2">04 // MENTORING &amp; SOPs</div>
                                 <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">
-                                    Standardized operations by authoring <strong class="text-ink dark:text-inkDark">3 SOPs/playbooks</strong> (CrowdStrike OnDemand-Scan/USB analysis, ArcSight anomalous-download detection) and guiding escalation protocols to cut unnecessary escalations.
+                                    Standardized operations and mentored <strong class="text-ink dark:text-inkDark">10+ Tier 1 analysts</strong> by authoring over <strong class="text-ink dark:text-inkDark">3 SOPs/playbooks</strong> and guiding escalation protocols to cut unnecessary escalations.
                                 </p>
                             </div>
                         </div>
@@ -899,7 +994,7 @@
 
                     <!-- Focused / Show All Mode Switch -->
                     <div class="inline-flex items-center p-1 rounded-full bg-paper/85 dark:bg-charcoal/85 border border-stoneLine dark:border-hairlineDark self-start sm:self-auto" role="group" aria-label="Arsenal View Mode">
-                        <button id="arsenal-mode-focused" type="button" class="min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-white transition-all">Focused</button>
+                        <button id="arsenal-mode-focused" type="button" class="min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-charcoal transition-all">Focused</button>
                         <button id="arsenal-mode-all" type="button" class="min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-all">Show All</button>
                     </div>
                 </div>
@@ -925,7 +1020,7 @@
                             <span id="arsenal-stage-count" class="font-mono text-[11px] uppercase tracking-wider text-graphite dark:text-stoneMuted">5 Modules</span>
                         </div>
 
-                        <div id="arsenal-spec-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-stoneLine dark:bg-hairlineDark border border-stoneLine dark:border-hairlineDark"></div>
+                        <div id="arsenal-spec-grid" role="tabpanel" aria-labelledby="arsenal-stage-title" class="grid grid-cols-1 sm:grid-cols-2 spec-grid gap-px bg-stoneLine dark:bg-hairlineDark border border-stoneLine dark:border-hairlineDark"></div>
                     </div>
                 </div>
 
@@ -937,7 +1032,7 @@
         <!-- ==================== 06 / OPEN SOURCE (LIVE GITHUB SYNC) ==================== -->
         <section id="projects" data-section-num="06" class="py-10 md:py-14 border-b border-stoneLine/75 dark:border-hairlineDark/80">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-6 md:mb-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 md:mb-8">
                     <div>
                         <span data-decode class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-vermilion dark:text-vermilionDark whitespace-nowrap">06 / Open Source</span>
                         <h2 class="waterfall-headline text-[clamp(1.75rem,5.5vw,2.35rem)] font-bold tracking-tight text-ink dark:text-inkDark mt-2">
@@ -947,22 +1042,22 @@
                     </div>
 
                     <!-- Spring-Animated Filter Tabs -->
-                    <div class="tab-track self-start md:self-auto" data-tab-group="project-filters" role="tablist" aria-label="Filter Open Source Repositories">
+                    <div class="tab-track self-start lg:self-auto" data-tab-group="project-filters" role="tablist" aria-label="Filter Open Source Repositories">
                         <div class="tab-pill"></div>
-                        <button type="button" role="tab" aria-selected="true" data-tab-target="all" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-ivory dark:text-white">All Repos</button>
-                        <button type="button" role="tab" aria-selected="false" data-tab-target="detection" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">Detection &amp; Hunting</button>
-                        <button type="button" role="tab" aria-selected="false" data-tab-target="automation" class="tab-btn min-h-[40px] px-4 py-2 text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">SOAR &amp; Tooling</button>
+                        <button type="button" role="tab" aria-selected="true" aria-controls="projects-grid" data-tab-target="all" class="tab-btn min-h-[40px] px-2.5 max-[359px]:px-1.5 sm:px-4 py-2 text-[11px] max-[359px]:text-[10px] sm:text-xs font-mono font-semibold text-ivory dark:text-charcoal">All<span class="hidden sm:inline">&nbsp;Repos</span></button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-tab-target="detection" class="tab-btn min-h-[40px] px-2.5 max-[359px]:px-1.5 sm:px-4 py-2 text-[11px] max-[359px]:text-[10px] sm:text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">Detection &amp; Hunting</button>
+                        <button type="button" role="tab" aria-selected="false" aria-controls="projects-grid" data-tab-target="automation" class="tab-btn min-h-[40px] px-2.5 max-[359px]:px-1.5 sm:px-4 py-2 text-[11px] max-[359px]:text-[10px] sm:text-xs font-mono font-semibold text-graphite dark:text-stoneMuted">SOAR &amp; Tooling</button>
                     </div>
                 </div>
 
                 <!-- Sync Status Indicator -->
                 <div id="github-sync-status" class="mb-8 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/85 dark:bg-carbon/85 backdrop-blur-md border border-stoneLine dark:border-hairlineDark text-[11px] font-mono text-graphite dark:text-stoneMuted">
-                    <span class="w-1.5 h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark animate-pulse"></span>
+                    <span class="w-1.5 h-1.5 shrink-0 rounded-full bg-vermilion dark:bg-vermilionDark animate-pulse"></span>
                     <span>Syncing public repositories from github.com/Nemesisatwork...</span>
                 </div>
 
                 <!-- Dynamic Repository Grid -->
-                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                <div id="projects-grid" role="tabpanel" aria-label="Repositories" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
@@ -988,13 +1083,13 @@
 
                     <a href="https://www.credly.com/badges/e92817f2-7b49-458f-9231-60e43209c9fc/public_url" target="_blank" rel="noopener noreferrer" class="instrument-card tilt-card rounded-2xl p-5 flex items-center justify-between gap-3 group">
                         <div>
-                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-terracotta">(ISC)&sup2;</div>
+                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-terracotta dark:text-terracottaDark">(ISC)&sup2;</div>
                             <div class="text-sm font-bold text-ink dark:text-inkDark mt-1 group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-colors">Certified in Cybersecurity (CC)</div>
                         </div>
                         <svg class="w-4 h-4 shrink-0 text-graphite dark:text-stoneMuted group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
                     </a>
 
-                    <a href="https://api.accredible.com/v1/obi/badge_assertions/6c01c95e-4a3a-45c8-b4f2-288516b9c9b7" target="_blank" rel="noopener noreferrer" class="instrument-card tilt-card rounded-2xl p-5 flex items-center justify-between gap-3 group">
+                    <a href="https://www.credential.net/6c01c95e-4a3a-45c8-b4f2-288516b9c9b7" target="_blank" rel="noopener noreferrer" class="instrument-card tilt-card rounded-2xl p-5 flex items-center justify-between gap-3 group">
                         <div>
                             <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-vermilion dark:text-vermilionDark">INE Security</div>
                             <div class="text-sm font-bold text-ink dark:text-inkDark mt-1 group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-colors">Junior Penetration Tester (eJPT)</div>
@@ -1004,7 +1099,7 @@
 
                     <a href="https://www.credly.com/badges/de6d52c8-46c2-455e-8c39-d6e0abcdb34e/public_url" target="_blank" rel="noopener noreferrer" class="instrument-card tilt-card rounded-2xl p-5 flex items-center justify-between gap-3 group">
                         <div>
-                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-terracotta">Google</div>
+                            <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-terracotta dark:text-terracottaDark">Google</div>
                             <div class="text-sm font-bold text-ink dark:text-inkDark mt-1 group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-colors">Google Cybersecurity Certificate V2</div>
                         </div>
                         <svg class="w-4 h-4 shrink-0 text-graphite dark:text-stoneMuted group-hover:text-vermilion dark:group-hover:text-vermilionDark transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
@@ -1027,7 +1122,7 @@
 
                 <!-- Four 48x48px Tactile SVG Icon Controls -->
                 <div class="mt-6 flex items-center justify-center gap-3.5 sm:gap-4">
-                    <a href="mailto:aniketsaha81@gmail.com" aria-label="Send email to aniketsaha81@gmail.com" title="Email aniketsaha81@gmail.com" class="contact-icon-btn machined-sheen inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-ink hover:bg-vermilion dark:bg-inkDark dark:hover:bg-vermilionDark text-ivory dark:text-charcoal dark:hover:text-white shadow-sm active:scale-95">
+                    <a href="mailto:aniketsaha81@gmail.com" aria-label="Send email to aniketsaha81@gmail.com" title="Email aniketsaha81@gmail.com" class="contact-icon-btn machined-sheen inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-ink hover:bg-vermilion dark:bg-inkDark dark:hover:bg-vermilionDark text-ivory dark:text-charcoal shadow-sm active:scale-95">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                     </a>
 
@@ -1051,12 +1146,12 @@
     <footer class="relative z-10 border-t border-stoneLine/75 dark:border-hairlineDark/80 py-8">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-graphite dark:text-stoneMuted">
             <div>&copy; 2026 Aniket Saha</div>
-            <div>Detection Engineering &bull; Threat Hunting &bull; SOAR Automation</div>
+            <div class="text-center">Detection Engineering &bull; Threat Hunting &bull; SOAR Automation</div>
         </div>
     </footer>
 
     <!-- ==================== REPOSITORY DETAIL MODAL (BOTTOM SHEET ON MOBILE) ==================== -->
-    <div id="project-modal" class="fixed inset-0 z-[70] hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/60 dark:bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <dialog id="project-modal" class="fixed inset-0 m-0 w-full h-full max-w-none max-h-none border-0 open:flex text-ink dark:text-inkDark items-end sm:items-center justify-center p-0 sm:p-4 bg-ink/60 dark:bg-black/75 backdrop-blur-sm" aria-labelledby="modal-title">
         <div class="instrument-card relative w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92dvh] sm:max-h-[85vh] flex flex-col overflow-hidden">
             <div class="sticky top-0 z-10 flex items-start justify-between gap-3 p-5 sm:p-6 border-b border-stoneLine dark:border-hairlineDark bg-ivory/95 dark:bg-carbon/95 backdrop-blur-md">
                 <div class="min-w-0">
@@ -1067,20 +1162,20 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
+            <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1 bg-ivory dark:bg-carbon">
                 <p id="modal-summary" class="text-sm sm:text-base text-graphite dark:text-stoneMuted leading-relaxed"></p>
                 <div id="modal-meta" class="grid grid-cols-2 gap-3 text-xs font-mono"></div>
                 <div id="modal-tags" class="flex flex-wrap gap-2"></div>
             </div>
             <div class="px-5 sm:px-6 py-4 bg-paper/90 dark:bg-charcoal/90 border-t border-stoneLine dark:border-hairlineDark flex items-center justify-end gap-3" style="padding-bottom: max(1rem, env(safe-area-inset-bottom));">
                 <button type="button" onclick="closeProjectModal()" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-mono text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-colors">Close</button>
-                <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full text-xs font-mono font-semibold bg-ink dark:bg-vermilionDark text-ivory dark:text-white transition-colors">
+                <a id="modal-github" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full text-xs font-mono font-semibold bg-ink dark:bg-vermilionDark text-ivory dark:text-charcoal transition-colors">
                     <span>View on GitHub</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M7 7h10v10"/></svg>
                 </a>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300" role="status" aria-live="polite">
@@ -1099,6 +1194,7 @@
         }
 
         let ambientVideoReady = false;
+        const motionOff = () => document.documentElement.classList.contains('motion-off');
 
         // ---------------------------------------------------------
         // 1. FULL-VIEWPORT AMBIENT BACKGROUND (PROCEDURAL CANVAS + VIDEO)
@@ -1111,6 +1207,7 @@
             const motionLabel = document.getElementById('motion-label');
 
             let rafId = null;
+            let last = 0;
             let t = 0;
             const ctx = canvas ? canvas.getContext('2d') : null;
             let cw = 0, ch = 0, dpr = 1;
@@ -1125,7 +1222,7 @@
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
 
-            function drawTopography() {
+            function drawTopography(now) {
                 if (!ctx || ambientVideoReady || document.documentElement.classList.contains('motion-off')) {
                     rafId = null;
                     return;
@@ -1134,7 +1231,7 @@
                 ctx.clearRect(0, 0, cw, ch);
 
                 const lineColor = isDark ? 'rgba(245, 242, 235, 0.08)' : 'rgba(21, 20, 18, 0.075)';
-                const pulseColor = isDark ? 'rgba(240, 83, 50, 0.55)' : 'rgba(217, 68, 38, 0.48)';
+                const pulseColor = isDark ? 'rgba(242, 97, 63, 0.24)' : 'rgba(184, 52, 26, 0.2)';
 
                 const contours = 9;
                 ctx.lineWidth = 1;
@@ -1167,7 +1264,8 @@
                 }
                 ctx.stroke();
 
-                t += 0.012;
+                t += Math.min(50, now - (last || now)) * 0.00072;
+                last = now;
                 rafId = requestAnimationFrame(drawTopography);
             }
 
@@ -1186,16 +1284,16 @@
                 if (motionLabel) motionLabel.textContent = isOff ? 'Static' : 'Motion';
                 if (motionBtn) motionBtn.setAttribute('aria-pressed', String(!isOff));
 
-                if (ambientVideoReady && video) {
+                if (video) {
                     if (isOff) video.pause();
-                    else video.play().catch(() => {});
-                } else {
-                    if (isOff && rafId) {
-                        cancelAnimationFrame(rafId);
-                        rafId = null;
-                    } else if (!isOff) {
-                        startFallbackLoop();
-                    }
+                    else video.play().catch(() => {}); // blocked or missing: the drawn background stays
+                }
+                if (isOff && rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                } else if (!isOff) {
+                    last = 0;
+                    startFallbackLoop();
                 }
             }
 
@@ -1216,12 +1314,6 @@
 
             if (video) {
                 video.addEventListener('playing', activateVideo, { once: true });
-                video.addEventListener('canplay', () => {
-                    if (!document.documentElement.classList.contains('motion-off')) {
-                        video.play().then(activateVideo).catch(() => {});
-                    }
-                }, { once: true });
-
                 // Seamless 0.7s opacity loop crossfade
                 video.addEventListener('timeupdate', () => {
                     if (!ambientVideoReady || !video.duration || isNaN(video.duration)) return;
@@ -1240,7 +1332,8 @@
                     try { localStorage.setItem('portfolio-motion', isNowOff ? 'off' : 'on'); } catch (e) {}
                     syncMotionUI();
                     if (typeof syncWaterfallScroll === 'function') syncWaterfallScroll();
-                    showToast(isNowOff ? 'Background motion paused' : 'Background motion enabled');
+                    if (wakeSignal) wakeSignal();
+                    showToast(isNowOff ? 'Motion paused' : 'Motion on');
                 });
             }
 
@@ -1254,8 +1347,7 @@
         function initMetricCounters() {
             const counters = document.querySelectorAll('.metric-counter');
             if (!counters.length) return;
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reduced) return;
+            if (motionOff()) return;
 
             function animateCounter(el) {
                 if (el.dataset.counted) return;
@@ -1291,126 +1383,58 @@
         }
 
         // ---------------------------------------------------------
-        // 3. SIGNAL ISOLATOR + LUMINOSITY STREAM + KILL-CHAIN SWEEP
+        // 3. SIGNAL ISOLATOR + HUNT WORKBENCH
         // ---------------------------------------------------------
+        const HUNT_REPO = 'https://github.com/Nemesisatwork/threat-hunting/blob/main/';
         const engineConfigs = {
             kql: {
+                id: 'TH-KQL-0001', title: 'LOLBin & Encoded PowerShell Execution',
+                path: 'kql/execution/lotl-lolbin-encoded-powershell.md',
                 platform: 'Microsoft Sentinel / Defender XDR',
                 caption: 'Sentinel / Defender XDR • Behavioral Gate',
-                mitre: 'T1059 → T1078 → T1021',
+                techniques: ['T1059.001', 'T1027'],
                 freqA: 0.042, freqB: 0.095, signalAmp: 0.34,
-                scanned: 14820, suppressed: '14,818', hits: '2',
-                output: '<strong>HOST:</strong> FIN-WKSTN-042 &bull; <strong>CHAIN:</strong> mshta.exe (T1059) &rarr; svc_ops token (T1078) &rarr; WinRM 5985 (T1021) &bull; <strong>STATUS:</strong> Host Isolated'
+                scanned: 14820, hits: 2,
+                output: '<strong>DeviceName:</strong> FIN-WKSTN-042 &bull; <strong>Parent:</strong> winword.exe &bull; <strong>FileName:</strong> powershell.exe &bull; <strong>HasEncodedFlag:</strong> true &bull; <strong>HasHiddenWindow:</strong> true'
             },
             spl: {
+                id: 'TH-SPL-0001', title: 'Kerberoasting via RC4 TGS Requests (Event 4769)',
+                path: 'spl/credential-access/kerberoasting-rc4-tgs-requests.md',
                 platform: 'Splunk Enterprise SIEM',
                 caption: 'Splunk Enterprise • Correlation Gate',
-                mitre: 'T1059 → T1078 → T1021',
+                techniques: ['T1558.003'],
                 freqA: 0.056, freqB: 0.122, signalAmp: 0.30,
-                scanned: 28410, suppressed: '28,409', hits: '1',
-                output: '<strong>ACCOUNT:</strong> svc_audit_ro &bull; <strong>CHAIN:</strong> PowerShell SPN Enum (T1059) &rarr; RC4 Ticket (T1078) &rarr; 14 Lateral Hosts (T1021) &bull; <strong>STATUS:</strong> Account Disabled'
+                scanned: 28410, hits: 1,
+                output: '<strong>acct:</strong> j.doe &bull; <strong>Client_IP:</strong> 10.20.4.17 &bull; <strong>unique_spn_count:</strong> 14 &bull; <strong>total_tgs_requests:</strong> 31'
             },
             cql: {
+                id: 'TH-CQL-0001', title: 'LSASS Memory Dumping via LOLBins & Tools',
+                path: 'cql/credential-access/lsass-memory-access-dumping.md',
                 platform: 'CrowdStrike Falcon / LogScale',
                 caption: 'CrowdStrike Falcon • Lineage Gate',
-                mitre: 'T1059 → T1078 → T1021',
+                techniques: ['T1003.001'],
                 freqA: 0.036, freqB: 0.082, signalAmp: 0.38,
-                scanned: 19650, suppressed: '19,649', hits: '1',
-                output: '<strong>HOST:</strong> APP-SRV-11 &bull; <strong>CHAIN:</strong> wmiprvse &rarr; rundll32 MiniDump (T1059) &rarr; Admin Session (T1078) &rarr; SMB/WinRM (T1021) &bull; <strong>STATUS:</strong> Process Killed'
+                scanned: 19650, hits: 1,
+                output: '<strong>ComputerName:</strong> APP-SRV-11 &bull; <strong>ImageFileName:</strong> rundll32.exe &bull; <strong>DumpMethod:</strong> comsvcs.dll MiniDump (name or #24 ordinal) &bull; <strong>ExecCount:</strong> 1'
             }
         };
 
         let activeEngine = 'kql';
         let killChainState = { active: false, progress: 0, pulseAlpha: 0 };
         let simTimer = null;
+        let wakeSignal = null; // set by initSignalIsolator: redraws, and restarts the loop if motion is on
 
+        // The hero panel and the workbench always show the same language: hero buttons press the workbench tab
         function initHeroEngineSwitcher() {
-            const buttons = document.querySelectorAll('.hero-engine-btn');
-            const caption = document.getElementById('hero-engine-caption');
-            buttons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const lang = btn.dataset.heroEngine;
-                    activeEngine = lang;
-                    buttons.forEach(b => {
-                        const isActive = b.dataset.heroEngine === lang;
-                        b.className = isActive
-                            ? 'hero-engine-btn min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-white transition-colors'
-                            : 'hero-engine-btn min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-colors';
-                    });
-                    if (caption && engineConfigs[lang]) {
-                        caption.textContent = engineConfigs[lang].caption;
-                    }
-                });
-            });
-        }
-
-        function initLuminositySampler() {
-            const barsWrap = document.getElementById('luminosity-bars');
-            const readoutEl = document.getElementById('luminosity-readout');
-            const sourceEl = document.getElementById('luminosity-source');
-            const video = document.getElementById('ambient-bg-video');
-            if (!barsWrap || !readoutEl) return;
-
-            const barCount = 12;
-            const bars = [];
-            for (let i = 0; i < barCount; i++) {
-                const b = document.createElement('span');
-                b.className = 'w-[3px] rounded-full bg-vermilion/80 dark:bg-vermilionDark/85 transition-all duration-150';
-                b.style.height = '4px';
-                barsWrap.appendChild(b);
-                bars.push(b);
-            }
-
-            const sampler = document.createElement('canvas');
-            sampler.width = 16;
-            sampler.height = 9;
-            const sCtx = sampler.getContext('2d', { willReadFrequently: true });
-            let tick = 0;
-
-            setInterval(() => {
-                let lum = 0;
-                let fromVideo = false;
-                if (ambientVideoReady && video && !video.paused && sCtx) {
-                    try {
-                        sCtx.drawImage(video, 0, 0, 16, 9);
-                        const data = sCtx.getImageData(0, 0, 16, 9).data;
-                        let total = 0;
-                        for (let i = 0; i < data.length; i += 4) {
-                            total += (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-                        }
-                        lum = total / (data.length / 4);
-                        fromVideo = true;
-                    } catch (e) {
-                        fromVideo = false;
-                    }
-                }
-                if (!fromVideo) {
-                    lum = 0.55 + Math.sin(tick * 0.25) * 0.18 + Math.cos(tick * 0.43) * 0.08;
-                }
-
-                if (sourceEl) {
-                    sourceEl.textContent = fromVideo ? 'VIDEO LUMINOSITY TELEMETRY (LIVE)' : 'PROCEDURAL TELEMETRY STREAM';
-                }
-
-                bars.forEach((b, idx) => {
-                    const wave = Math.abs(Math.sin(tick * 0.35 + idx * 0.55 + lum * 4));
-                    const h = Math.max(3, Math.round(wave * 15));
-                    b.style.height = `${h}px`;
-                });
-
-                const snr = (98.8 + Math.sin(tick * 0.2) * 0.9).toFixed(1);
-                readoutEl.textContent = `LUM: ${lum.toFixed(2)} | SNR: ${snr}%`;
-                tick++;
-            }, 140);
+            document.querySelectorAll('.hero-engine-btn').forEach(btn => btn.addEventListener('click', () =>
+                document.getElementById(`engine-tab-${btn.dataset.heroEngine}`).click()));
         }
 
         function initSignalIsolator() {
             const canvas = document.getElementById('signal-isolator-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-            let w = 0, h = 0, dpr = 1, phase = 0;
+            let w = 0, h = 0, dpr = 1, phase = 0, raf = 0, last = 0, visible = true;
             const particles = Array.from({ length: 24 }, (_, i) => ({
                 x: Math.random(),
                 yOffset: (Math.random() - 0.5) * 0.62,
@@ -1430,12 +1454,12 @@
 
             resize();
             if (typeof ResizeObserver !== 'undefined') {
-                new ResizeObserver(() => { resize(); if (reducedMotion) draw(); }).observe(canvas.parentElement || canvas);
+                new ResizeObserver(() => { resize(); if (wakeSignal) wakeSignal(); }).observe(canvas.parentElement || canvas);
             } else {
                 window.addEventListener('resize', resize);
             }
 
-            function draw() {
+            function draw(step) {
                 const isDark = document.documentElement.classList.contains('dark');
                 const isCompact = w < 520;
                 const prof = engineConfigs[activeEngine];
@@ -1444,8 +1468,8 @@
 
                 const gridColor = isDark ? 'rgba(245, 242, 235, 0.06)' : 'rgba(21, 20, 18, 0.06)';
                 const noiseColor = isDark ? 'rgba(158, 152, 142, 0.34)' : 'rgba(92, 88, 80, 0.30)';
-                const signalColor = isDark ? '#F05332' : '#D94426';
-                const gateColor = isDark ? 'rgba(240, 83, 50, 0.55)' : 'rgba(217, 68, 38, 0.50)';
+                const signalColor = isDark ? '#F2613F' : '#B8341A';
+                const gateColor = isDark ? 'rgba(242, 97, 63, 0.55)' : 'rgba(184, 52, 26, 0.50)';
                 const tagBg = isDark ? 'rgba(26, 24, 22, 0.94)' : 'rgba(250, 248, 243, 0.94)';
 
                 ctx.clearRect(0, 0, w, h);
@@ -1495,10 +1519,8 @@
 
                 // Telemetry Packets
                 particles.forEach(p => {
-                    if (!reducedMotion) {
-                        p.x += p.speed;
-                        if (p.x > 1.04) p.x = -0.04;
-                    }
+                    p.x += p.speed * step;
+                    if (p.x > 1.04) p.x = -0.04;
                     const px = p.x * w;
                     if (px < midX) {
                         const py = midY + p.yOffset * h * 0.7 + Math.sin(phase * 2 + px * 0.05) * 6;
@@ -1516,13 +1538,9 @@
                     }
                 });
 
-                // Kill-Chain Sweep Overlay (T1059 -> T1078 -> T1021)
+                // Demo run: the hunt's techniques light up as the sweep passes them
                 if (killChainState.active || killChainState.pulseAlpha > 0.01) {
-                    const nodes = [
-                        { x: w * 0.22, y: h * 0.54, label: 'T1059' },
-                        { x: w * 0.50, y: h * 0.44, label: 'T1078' },
-                        { x: w * 0.78, y: h * 0.56, label: 'T1021' }
-                    ];
+                    const nodes = prof.techniques.map((label, i, a) => ({ x: w * (i + 1) / (a.length + 1), y: h * (i % 2 ? 0.44 : 0.56), label }));
                     const sweepX = killChainState.progress * w;
 
                     if (killChainState.active) {
@@ -1537,9 +1555,7 @@
                     ctx.strokeStyle = signalColor;
                     ctx.lineWidth = 2;
                     ctx.beginPath();
-                    ctx.moveTo(nodes[0].x, nodes[0].y);
-                    if (killChainState.progress > 0.35 || !killChainState.active) ctx.lineTo(nodes[1].x, nodes[1].y);
-                    if (killChainState.progress > 0.72 || !killChainState.active) ctx.lineTo(nodes[2].x, nodes[2].y);
+                    nodes.filter(n => sweepX >= n.x).forEach((n, i) => i ? ctx.lineTo(n.x, n.y) : ctx.moveTo(n.x, n.y));
                     ctx.stroke();
 
                     nodes.forEach((n, idx) => {
@@ -1565,11 +1581,11 @@
                         ctx.fillStyle = signalColor;
                         ctx.fillText(n.label, bx + 6, by + 12);
 
-                        if (idx === 2 && killChainState.pulseAlpha > 0.01) {
+                        if (idx === nodes.length - 1 && killChainState.pulseAlpha > 0.01) {
                             const r = (1 - killChainState.pulseAlpha) * 44 + 8;
                             ctx.strokeStyle = isDark
-                                ? `rgba(240, 83, 50, ${killChainState.pulseAlpha})`
-                                : `rgba(217, 68, 38, ${killChainState.pulseAlpha})`;
+                                ? `rgba(242, 97, 63, ${killChainState.pulseAlpha})`
+                                : `rgba(184, 52, 26, ${killChainState.pulseAlpha})`;
                             ctx.lineWidth = 2;
                             ctx.beginPath();
                             ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
@@ -1578,34 +1594,52 @@
                     });
 
                     if (!killChainState.active && killChainState.pulseAlpha > 0) {
-                        killChainState.pulseAlpha = Math.max(0, killChainState.pulseAlpha - 0.014);
+                        killChainState.pulseAlpha = Math.max(0, killChainState.pulseAlpha - 0.014 * step);
                     }
                 }
 
-                if (!reducedMotion) {
-                    phase += 0.035;
-                    requestAnimationFrame(draw);
-                }
             }
 
-            draw();
+            // One step is 1/60 s whatever the screen's refresh rate; rests while off screen or with motion off
+            function loop(now) {
+                const step = motionOff() ? 0 : Math.min(3, (now - (last || now)) / 16.67);
+                last = now;
+                phase += 0.035 * step;
+                draw(step);
+                raf = visible && !motionOff() ? requestAnimationFrame(loop) : 0;
+            }
+            wakeSignal = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
+            new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wakeSignal(); }).observe(canvas);
+            wakeSignal();
         }
 
         function updateEngineHeader(lang) {
             activeEngine = lang;
             const cfg = engineConfigs[lang];
-            if (!cfg) return;
             document.getElementById('engine-platform-label').textContent = cfg.platform;
-            document.getElementById('engine-mitre-badge').textContent = cfg.mitre;
+            document.getElementById('engine-mitre-badge').textContent = cfg.techniques.join(', ');
+            document.querySelector('#engine .code-scroll').scrollTo(0, 0);
+            document.getElementById('engine-hunt-id').textContent = cfg.id;
+            document.getElementById('engine-hunt-title').textContent = cfg.title;
+            document.getElementById('engine-hunt-link').href = HUNT_REPO + cfg.path;
+            document.getElementById('hero-engine-caption').textContent = cfg.caption;
+            document.querySelectorAll('.hero-engine-btn').forEach(b => {
+                const isActive = b.dataset.heroEngine === lang;
+                b.setAttribute('aria-pressed', String(isActive));
+                b.className = 'hero-engine-btn min-h-[44px] sm:min-h-[32px] px-3 rounded-full font-mono text-[10px] font-semibold transition-colors ' + (isActive
+                    ? 'bg-ink text-ivory dark:bg-vermilionDark dark:text-charcoal'
+                    : 'text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark');
+            });
             document.getElementById('simulation-output').classList.add('hidden');
             killChainState = { active: false, progress: 0, pulseAlpha: 0 };
             if (simTimer) clearInterval(simTimer);
+            if (wakeSignal) wakeSignal();
         }
 
         function copyActiveQuery() {
             const pre = document.querySelector(`[data-panel-group="engine-tabs"][data-panel="${activeEngine}"]`);
             if (!pre) return;
-            copyTextToClipboard(pre.innerText, `${activeEngine.toUpperCase()} query copied`);
+            copyTextToClipboard(pre.textContent, `${activeEngine.toUpperCase()} query copied`);
         }
 
         function triggerKillChainHunt() {
@@ -1620,7 +1654,7 @@
             results.classList.add('hidden');
             bar.style.width = '0%';
             counter.textContent = '0';
-            status.textContent = `Sweeping ${activeEngine.toUpperCase()} kill chain (T1059 -> T1078 -> T1021)...`;
+            status.textContent = `Running ${cfg.id} on sample data...`;
 
             killChainState = { active: true, progress: 0, pulseAlpha: 1 };
             if (simTimer) clearInterval(simTimer);
@@ -1638,8 +1672,9 @@
                     clearInterval(simTimer);
                     killChainState.active = false;
                     killChainState.pulseAlpha = 1;
-                    status.textContent = `Verified detection pulse — isolated ${cfg.hits} true detection(s).`;
-                    document.getElementById('sim-suppressed').textContent = cfg.suppressed;
+                    status.textContent = `Demo finished: ${cfg.hits} ${cfg.hits === 1 ? 'match' : 'matches'} in sample data.`;
+                    document.getElementById('sim-suppressed').textContent = (cfg.scanned - cfg.hits).toLocaleString();
+                    document.getElementById('sim-techniques').textContent = cfg.techniques.join(', ');
                     document.getElementById('sim-hits').textContent = cfg.hits;
                     document.getElementById('sim-result-body').innerHTML = cfg.output;
                     results.classList.remove('hidden');
@@ -1656,7 +1691,7 @@
                 title: 'SIEM & Analytics',
                 summary: 'Correlation engineering, multi-source log analysis, and ingestion-validated SOC dashboards.',
                 items: [
-                    { name: 'Splunk (SPL)', context: 'Detection rules & SLA dashboards' },
+                    { name: 'Splunk (SPL)', context: 'Correlation rules & SOC dashboards' },
                     { name: 'Microsoft Sentinel (KQL)', context: 'Cloud SIEM & threat hunting' },
                     { name: 'CrowdStrike LogScale (CQL)', context: 'High-speed telemetry queries' },
                     { name: 'ArcSight', context: 'Correlation rules & active lists' },
@@ -1711,12 +1746,13 @@
                 summary: 'CI/CD-validated detection pipelines, reporting automation, and AI-assisted security orchestration.',
                 items: [
                     { name: 'Microsoft 365 / Azure', context: 'Cloud security & telemetry' },
+                    { name: 'AWS', context: 'GuardDuty & CloudTrail alerts' },
                     { name: 'PowerShell', context: 'Triage & response scripting' },
-                    { name: 'Python', context: 'Query validation & automation' },
-                    { name: 'VBA', context: 'Automated SOC metrics packs' },
+                    { name: 'Python', context: 'Hunt validation & automation' },
+                    { name: 'VBA', context: 'Monthly SOC report macros' },
                     { name: 'Azure Logic Apps', context: 'Sentinel SOAR playbooks' },
                     { name: 'GitHub Actions (CI/CD)', context: 'Automated hunt validation & releases' },
-                    { name: 'Power BI & Excel', context: 'Executive SOC reporting' },
+                    { name: 'Power BI & Excel', context: 'Quarterly SOC reporting' },
                     { name: 'MCP / Claude Orchestration', context: 'AI-assisted security workflows' },
                     { name: 'Windows & Linux', context: 'Ubuntu, Kali & OS internals' }
                 ]
@@ -1731,7 +1767,7 @@
                 <div class="spec-module p-5 flex flex-col justify-between min-h-[104px]">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-mono text-[10px] font-semibold tracking-wider text-vermilion dark:text-vermilionDark">${domainCode}.${letter}</span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-stoneLine dark:bg-hairlineDark"></span>
+                        <span class="w-1.5 h-1.5 shrink-0 rounded-full bg-stoneLine dark:bg-hairlineDark"></span>
                     </div>
                     <div class="mt-3">
                         <div class="text-sm sm:text-[15px] font-bold text-ink dark:text-inkDark leading-snug">${escapeHtml(item.name)}</div>
@@ -1759,6 +1795,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.setAttribute('role', 'tab');
+                btn.setAttribute('aria-controls', 'arsenal-spec-grid');
                 btn.className = 'arsenal-rail-btn min-h-[54px] text-left px-3.5 py-3 lg:pl-5 lg:pr-4 lg:py-3.5 rounded-xl lg:rounded-none border border-stoneLine dark:border-hairlineDark lg:border-0 transition-colors flex items-start justify-between gap-2 backdrop-blur-sm';
                 btn.innerHTML = `
                     <div>
@@ -1820,7 +1857,7 @@
                         </div>
                         <span class="font-mono text-[10px] uppercase tracking-wider text-graphite dark:text-stoneMuted">${d.items.length} Modules</span>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-stoneLine dark:bg-hairlineDark border border-stoneLine dark:border-hairlineDark">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 spec-grid spec-grid-3 gap-px bg-stoneLine dark:bg-hairlineDark border border-stoneLine dark:border-hairlineDark">
                         ${d.items.map((item, i) => buildSpecModuleHtml(d.code, item, i)).join('')}
                     </div>
                 </div>
@@ -1828,17 +1865,20 @@
 
             function setMode(mode) {
                 const isFocused = mode === 'focused';
+                btnFocused.setAttribute('aria-pressed', String(isFocused));
+                btnAll.setAttribute('aria-pressed', String(!isFocused));
                 focusedView.classList.toggle('hidden', !isFocused);
                 allView.classList.toggle('hidden', isFocused);
                 btnFocused.className = isFocused
-                    ? 'min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-white transition-all'
+                    ? 'min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-charcoal transition-all'
                     : 'min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-all';
                 btnAll.className = !isFocused
-                    ? 'min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-white transition-all'
+                    ? 'min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold bg-ink text-ivory dark:bg-vermilionDark dark:text-charcoal transition-all'
                     : 'min-h-[40px] px-4 py-1.5 rounded-full font-mono text-[11px] font-semibold text-graphite dark:text-stoneMuted hover:text-ink dark:hover:text-inkDark transition-all';
                 if (isFocused) requestAnimationFrame(() => positionRailIndicator(buttons[activeArsenalIdx]));
             }
 
+            setMode('focused');
             btnFocused.addEventListener('click', () => setMode('focused'));
             btnAll.addEventListener('click', () => setMode('all'));
             window.addEventListener('resize', () => positionRailIndicator(buttons[activeArsenalIdx]));
@@ -1848,37 +1888,40 @@
         // ---------------------------------------------------------
         // 5. LIVE GITHUB REPO SYNC (STRICTLY EXCLUDING PORTFOLIO)
         // ---------------------------------------------------------
-        const repoEnrichments = {
+        // Resume projects, in resume order; any other public repo follows with its GitHub description
+        const resumeRepos = {
             'threat-hunting': {
                 title: 'MITRE ATT&CK Threat Hunting Suite',
+                kind: 'Personal Project',
                 category: 'detection',
-                summary: '19 hypothesis-driven threat hunts mapped to MITRE ATT&CK for Sentinel/Defender XDR (KQL), Splunk (SPL), and CrowdStrike LogScale (CQL), with Python query validation, automated ATT&CK Navigator layer generation, and GitHub Actions CI/CD releases.',
+                summary: 'Maintain a continuously expanding library of hypothesis-driven threat hunts mapped to MITRE ATT&CK tactics and emerging CVEs for Sentinel/Defender XDR (KQL), Splunk (SPL), and CrowdStrike LogScale (CQL), with Python validation, automated ATT&CK Navigator layer generation, and GitHub Actions CI/CD releases.',
                 language: 'KQL / SPL / CQL',
-                tags: ['MITRE ATT&CK', 'KQL / SPL / CQL', 'Python CI/CD', 'Navigator']
+                tags: ['MITRE ATT&CK', 'Python validation', 'ATT&CK Navigator', 'GitHub Actions']
             },
-            'kql-threat-hunting': {
-                title: 'MITRE ATT&CK Threat Hunting Suite',
-                category: 'detection',
-                summary: '19 hypothesis-driven threat hunts mapped to MITRE ATT&CK for Sentinel/Defender XDR (KQL), Splunk (SPL), and CrowdStrike LogScale (CQL), with Python query validation, automated ATT&CK Navigator layer generation, and GitHub Actions CI/CD releases.',
-                language: 'KQL / SPL / CQL',
-                tags: ['MITRE ATT&CK', 'KQL / SPL / CQL', 'Python CI/CD', 'Navigator']
+            'defender-xdr-soar-pipeline': {
+                title: 'Microsoft Defender XDR Detection & Response Pipeline',
+                kind: 'NRI FT PoC',
+                category: 'automation',
+                summary: 'Built an end-to-end Defender XDR automation PoC — provisioning an M365 tenant, onboarding endpoints and identities, enabling detection rules, and wiring Azure Logic Apps to auto-post enriched alerts to a Microsoft Teams triage thread.',
+                language: 'KQL / Logic Apps',
+                tags: ['Defender XDR', 'Azure Logic Apps', 'Microsoft Teams']
+            },
+            'dual-alert-triage-engine': {
+                title: 'Automated XDR Alert Triage — Python Engine & MCP Server',
+                kind: 'NRI FT PoC',
+                category: 'automation',
+                summary: 'Engineered dual AI & deterministic triage engines — a heuristic Python engine posting explainable, zero-cost findings to Teams via Logic Apps alongside a local MCP server orchestrating Claude subagents for root-cause analysis.',
+                language: 'Python / MCP',
+                tags: ['Python', 'MCP server', 'Claude subagents', 'Logic Apps']
             }
         };
+        const repoOrder = Object.keys(resumeRepos);
+        const rank = repo => repoOrder.includes(repo.id) ? repoOrder.indexOf(repo.id) : repoOrder.length;
 
-        const fallbackRepos = [
-            {
-                id: 'threat-hunting',
-                title: 'MITRE ATT&CK Threat Hunting Suite',
-                category: 'detection',
-                summary: '19 hypothesis-driven threat hunts mapped to MITRE ATT&CK for Sentinel/Defender XDR (KQL), Splunk (SPL), and CrowdStrike LogScale (CQL), with Python query validation, automated ATT&CK Navigator layer generation, and GitHub Actions CI/CD releases.',
-                language: 'KQL / SPL / CQL',
-                updated: '2026',
-                tags: ['MITRE ATT&CK', 'KQL / SPL / CQL', 'Python CI/CD', 'Navigator'],
-                github: 'https://github.com/Nemesisatwork/threat-hunting'
-            }
-        ];
+        const fallbackRepos = repoOrder.map(id => ({ id, ...resumeRepos[id], updated: '2026', github: `https://github.com/Nemesisatwork/${id}` }));
 
         let publicRepos = [...fallbackRepos];
+        let activeFilter = 'all';
 
         function classifyRepo(repo) {
             const text = `${repo.name} ${repo.description || ''} ${(repo.topics || []).join(' ')}`.toLowerCase();
@@ -1905,12 +1948,13 @@
                 if (filtered.length > 0) {
                     publicRepos = filtered.map(repo => {
                         const key = repo.name.toLowerCase();
-                        const enrich = repoEnrichments[key] || {};
+                        const enrich = resumeRepos[key] || {};
                         const updatedYear = repo.updated_at ? new Date(repo.updated_at).getFullYear().toString() : '2026';
                         const topics = Array.isArray(repo.topics) && repo.topics.length ? repo.topics.slice(0, 4) : [];
                         return {
                             id: repo.name,
                             title: enrich.title || repo.name,
+                            kind: enrich.kind || '',
                             category: enrich.category || classifyRepo(repo),
                             summary: enrich.summary || repo.description || 'Public security engineering repository on GitHub.',
                             language: enrich.language || repo.language || 'Security',
@@ -1919,22 +1963,23 @@
                             tags: enrich.tags || (topics.length ? topics : [repo.language || 'Open Source']),
                             github: repo.html_url
                         };
-                    });
+                    }).sort((a, b) => rank(a) - rank(b));
                     if (statusEl) {
-                        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-vermilion dark:bg-vermilionDark"></span><span>Synced ${publicRepos.length} public repositories from github.com/Nemesisatwork</span>`;
+                        statusEl.innerHTML = `<span class="w-1.5 h-1.5 shrink-0 rounded-full bg-vermilion dark:bg-vermilionDark"></span><span>Synced ${publicRepos.length} public repositories from github.com/Nemesisatwork</span>`;
                     }
                 } else if (statusEl) {
-                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span><span>Showing curated public repositories</span>`;
+                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 shrink-0 rounded-full bg-terracotta dark:bg-terracottaDark"></span><span>Showing curated public repositories</span>`;
                 }
             } catch (err) {
                 if (statusEl) {
-                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span><span>Showing curated public repositories (offline fallback)</span>`;
+                    statusEl.innerHTML = `<span class="w-1.5 h-1.5 shrink-0 rounded-full bg-terracotta dark:bg-terracottaDark"></span><span>GitHub could not be reached, showing saved copies</span>`;
                 }
             }
-            renderProjects('all');
+            renderProjects();
         }
 
-        function renderProjects(filter = 'all') {
+        function renderProjects(filter = activeFilter) {
+            activeFilter = filter;
             const grid = document.getElementById('projects-grid');
             if (!grid) return;
             const list = filter === 'all' ? publicRepos : publicRepos.filter(r => r.category === filter);
@@ -1956,14 +2001,14 @@
                             <span class="text-graphite dark:text-stoneMuted">${escapeHtml(repo.language)}</span>
                         </div>
                         <h3 class="text-lg font-bold text-ink dark:text-inkDark leading-snug">${escapeHtml(repo.title)}</h3>
-                        <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed line-clamp-3">${escapeHtml(repo.summary)}</p>
+                        <p class="text-sm text-graphite dark:text-stoneMuted leading-relaxed">${escapeHtml(repo.summary)}</p>
                     </div>
                     <div class="space-y-4">
                         <div class="flex flex-wrap gap-1.5">
                             ${(repo.tags || []).slice(0, 4).map(t => `<span class="px-2.5 py-1 rounded-full bg-paper/85 dark:bg-charcoal/85 border border-stoneLine dark:border-hairlineDark font-mono text-[10px] text-graphite dark:text-stoneMuted">${escapeHtml(t)}</span>`).join('')}
                         </div>
                         <div class="pt-3 border-t border-stoneLine/75 dark:border-hairlineDark/75 flex items-center justify-between font-mono text-[11px]">
-                            <span class="text-graphite dark:text-stoneMuted">Updated ${escapeHtml(repo.updated)}</span>
+                            <span class="text-graphite dark:text-stoneMuted">${repo.kind ? escapeHtml(repo.kind) + ' &bull; ' : ''}Updated ${escapeHtml(repo.updated)}</span>
                             <span class="text-vermilion dark:text-vermilionDark font-semibold inline-flex items-center gap-1">Inspect &rarr;</span>
                         </div>
                     </div>
@@ -2007,17 +2052,12 @@
                 `<span class="px-3 py-1 rounded-full bg-paper/85 dark:bg-charcoal/85 border border-stoneLine dark:border-hairlineDark font-mono text-[11px] text-ink dark:text-inkDark">${escapeHtml(t)}</span>`
             ).join('');
 
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            modal.showModal();
             document.body.style.overflow = 'hidden';
         }
 
         function closeProjectModal() {
-            const modal = document.getElementById('project-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
+            document.getElementById('project-modal').close();
         }
 
         // ---------------------------------------------------------
@@ -2040,8 +2080,9 @@
                     buttons.forEach(b => {
                         const isActive = b === btn;
                         b.setAttribute('aria-selected', String(isActive));
+                        b.tabIndex = isActive ? 0 : -1;
                         b.classList.toggle('text-ivory', isActive);
-                        b.classList.toggle('dark:text-white', isActive);
+                        b.classList.toggle('dark:text-charcoal', isActive);
                         b.classList.toggle('text-graphite', !isActive);
                         b.classList.toggle('dark:text-stoneMuted', !isActive);
                     });
@@ -2052,21 +2093,30 @@
                             panel.classList.toggle('hidden', panel.dataset.panel !== target);
                         });
                         updateEngineHeader(target);
-                        // Sync hero Signal Isolator buttons
-                        const heroBtn = document.querySelector(`.hero-engine-btn[data-hero-engine="${target}"]`);
-                        if (heroBtn) heroBtn.click();
                     } else if (group === 'project-filters') {
                         renderProjects(target);
                     }
                 }
 
-                buttons.forEach(btn => btn.addEventListener('click', () => activate(btn)));
-                window.addEventListener('resize', () => {
+                buttons.forEach((btn, i) => {
+                    btn.tabIndex = i ? -1 : 0;
+                    btn.addEventListener('click', () => activate(btn));
+                    btn.addEventListener('keydown', e => {
+                        const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+                        if (!move) return;
+                        e.preventDefault();
+                        const next = buttons[(i + move + buttons.length) % buttons.length];
+                        next.focus();
+                        next.click();
+                    });
+                });
+                const reposition = () => {
                     const current = buttons.find(b => b.getAttribute('aria-selected') === 'true') || buttons[0];
                     positionPill(current);
-                });
-
-                requestAnimationFrame(() => positionPill(buttons[0]));
+                };
+                window.addEventListener('resize', reposition);
+                requestAnimationFrame(reposition);
+                if (document.fonts) document.fonts.ready.then(reposition);
             });
         }
 
@@ -2084,7 +2134,6 @@
                 left: el.querySelector('.wf-left'),
                 right: el.querySelector('.wf-right')
             }));
-            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let ticking = false;
 
             function update() {
@@ -2107,18 +2156,17 @@
                 }
 
                 // Scroll-scrubbed converging waterfall headlines
-                const motionOff = reducedMotion || document.documentElement.classList.contains('motion-off');
-                const maxShift = window.innerWidth < 640 ? 20 : 56;
                 const vh = window.innerHeight || 800;
 
                 headlines.forEach(({ el, left, right }) => {
                     if (!left || !right) return;
-                    if (motionOff) {
+                    if (motionOff()) {
                         left.style.transform = 'translate3d(0, 0, 0)';
                         right.style.transform = 'translate3d(0, 0, 0)';
                         return;
                     }
                     const rect = el.getBoundingClientRect();
+                    const maxShift = Math.min(56, Math.max(0, rect.left - 4)); // never past the screen edge
                     // Converge to 0 as headline moves from bottom of viewport (0.95*vh) to upper-middle (0.58*vh)
                     const start = vh * 0.95;
                     const end = vh * 0.58;
@@ -2144,11 +2192,11 @@
 
         function initTelemetryDecode() {
             const elements = document.querySelectorAll('[data-decode]');
-            if (!elements.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (!elements.length) return;
             const glyphs = '0123456789ABCDEF/:-';
 
             function decodeEl(el) {
-                if (el.dataset.decoded || document.documentElement.classList.contains('motion-off')) return;
+                if (el.dataset.decoded || motionOff()) return;
                 el.dataset.decoded = 'true';
                 const target = el.textContent;
                 el.style.minWidth = `${Math.ceil(el.getBoundingClientRect().width)}px`;
@@ -2195,6 +2243,7 @@
                 if (card.dataset.tiltBound) return;
                 card.dataset.tiltBound = 'true';
                 card.addEventListener('mousemove', e => {
+                    if (motionOff()) return;
                     const rect = card.getBoundingClientRect();
                     const x = e.clientX - rect.left;
                     const y = e.clientY - rect.top;
@@ -2233,7 +2282,8 @@
             btn.addEventListener('click', () => {
                 const isDark = document.documentElement.classList.toggle('dark');
                 try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
-                showToast(isDark ? 'Matte Obsidian theme' : 'Architectural Paper theme');
+                if (wakeSignal) wakeSignal();
+                showToast(isDark ? 'Dark theme' : 'Light theme');
             });
         }
 
@@ -2243,28 +2293,18 @@
             const menu = document.getElementById('mobile-menu');
             if (!btn || !menu) return;
 
-            function openDrawer() {
-                menu.classList.remove('hidden');
-                menu.classList.add('flex');
+            btn.addEventListener('click', () => {
+                menu.showModal();
                 btn.setAttribute('aria-expanded', 'true');
                 document.body.style.overflow = 'hidden';
-            }
-            function closeDrawer() {
-                menu.classList.add('hidden');
-                menu.classList.remove('flex');
+            });
+            menu.addEventListener('close', () => {
                 btn.setAttribute('aria-expanded', 'false');
                 document.body.style.overflow = '';
-            }
-
-            btn.addEventListener('click', openDrawer);
-            if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-            menu.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeDrawer));
-            document.addEventListener('keydown', e => {
-                if (e.key === 'Escape') {
-                    closeDrawer();
-                    closeProjectModal();
-                }
             });
+            if (closeBtn) closeBtn.addEventListener('click', () => menu.close());
+            menu.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => menu.close()));
+            window.matchMedia('(min-width: 1024px)').addEventListener('change', () => menu.close());
         }
 
         let toastTimer = null;
@@ -2280,8 +2320,12 @@
             }, 2400);
         }
 
-        function copyTextToClipboard(text, message) {
+        async function copyTextToClipboard(text, message) {
+            let ok = false;
             try {
+                await navigator.clipboard.writeText(text);
+                ok = true;
+            } catch (e) { // no clipboard access, e.g. the page opened as a file
                 const ta = document.createElement('textarea');
                 ta.value = text;
                 ta.setAttribute('readonly', '');
@@ -2289,12 +2333,10 @@
                 ta.style.opacity = '0';
                 document.body.appendChild(ta);
                 ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                showToast(message || 'Copied to clipboard');
-            } catch (e) {
-                showToast('Unable to copy automatically');
+                ok = document.execCommand('copy');
+                ta.remove();
             }
+            showToast(ok ? message : 'Could not copy, please select the text instead');
         }
 
         function copyEmail() {
@@ -2309,7 +2351,6 @@
             initThemeToggle();
             initMobileDrawer();
             initHeroEngineSwitcher();
-            initLuminositySampler();
             initSignalIsolator();
             initMetricCounters();
             initSpringTabs();
@@ -2325,6 +2366,7 @@
                 modal.addEventListener('click', e => {
                     if (e.target === modal) closeProjectModal();
                 });
+                modal.addEventListener('close', () => { document.body.style.overflow = ''; });
             }
         });
     </script>
